@@ -12,20 +12,20 @@ and click any shape for its details.
 <!-- stats:start -->
 | Partial update 2026-12-02; last full search 2026-09-20 | |
 |---|---:|
-| **Moratoria in effect** | **60** |
+| **Moratoria in effect** | **62** |
 | &nbsp;&nbsp;of which still need confirmation | 1 |
-| &nbsp;&nbsp;county / municipal / tribal | 24 / 35 / 1 |
-| Counties containing one | 43 of 100 |
+| &nbsp;&nbsp;county / municipal / tribal | 25 / 36 / 1 |
+| Counties containing one | 44 of 100 |
 | **Permanent bans in effect** (not moratoria, counted separately) | **2** |
 | Adopted in August 2026 alone | 17 |
-| Adopted after 2026-08-29 | 13 |
-| Under consideration | 10 |
+| Adopted after 2026-08-29 | 15 |
+| Under consideration | 11 |
 | Ended, declined, or replaced | 15 |
 | &nbsp;&nbsp;of which chose permanent regulation instead | 7 |
 | Checked, no action found | 59 |
-| Records needing confirmation | 11 |
+| Records needing confirmation | 12 |
 | Expiration dates estimated vs. printed in source | 27 vs. 34 |
-| Records changed by research after 2026-08-29 | 52 |
+| Records changed by research after 2026-08-29 | 56 |
 <!-- stats:end -->
 
 ## Reading the map
@@ -54,15 +54,16 @@ popups. Use the interactive map or the picture above instead.
 - **The December refresh is partial.** The last full search, of every county, was on
   **September 20, 2026**, with a second look at uncertain entries on September 24. The
   December 2 pass re-checked the records due to change and looked for new ones, using
-  government records. Nine planned searches were not run and more than 20 records were not
-  re-checked; both lists are under [What the December refresh did not cover](#what-the-december-refresh-did-not-cover).
+  government records. The nine searches first left out were run on December 2, but more than 20 records
+  were not re-checked and several votes have no posted minutes; see
+  [What the December refresh did not cover](#what-the-december-refresh-did-not-cover).
   Do not describe these numbers as complete through December 2.
 - **The table has a date too.** The research table is a snapshot as of August 29, 2026. Each
   later change is recorded with its source in [`data/research_updates.csv`](data/research_updates.csv).
   Moratoria are adopted, extended and allowed to lapse within weeks, so check the source
   before relying on any single record.
-- **One of the 60 still needs confirmation.** Whitakers has no known adoption date. Quote 60
-  with that qualifier, or leave it out and quote 59. Mount Airy is not counted: news says its
+- **One of the 62 still needs confirmation.** Whitakers has no known adoption date. Quote 62
+  with that qualifier, or leave it out and quote 61. Mount Airy is not counted: news says its
   moratorium was lifted on November 5, and the minutes are not posted.
 - **The total may be low.** Votes reported in the news but not found in a government
   record are not counted, such as Beaufort County's. The December log lists them.
@@ -71,15 +72,15 @@ popups. Use the interactive map or the picture above instead.
   pending although news reports say it was adopted. All three are outlined in black, and their
   popups say what was reported and when.
 - **A permanent ban is not a moratorium.** Two are in effect, in unincorporated Clay and Gates
-  counties. They have their own color and are not in the 60. Clay County's was a prohibition from
+  counties. They have their own color and are not in the 62. Clay County's was a prohibition from
   the start, on January 8, 2026. Gates County had a moratorium from December 17, 2025, which a ban
   replaced on October 21, 2026.
 - **Many expiration dates are estimates.** Where a board said "twelve months", the
   calendar date is arithmetic, and the map labels those dates *(estimated)*. Even a
   printed date can move: some moratoria end as soon as the new rules are finished, and
   boards can vote to extend them.
-- **43 counties counts land covered by a moratorium.** The Qualla Boundary spans five counties.
-  Counting it as one jurisdiction gives 42.
+- **44 counties counts land covered by a moratorium.** The Qualla Boundary spans five counties.
+  Counting it as one jurisdiction gives 43.
 - **The map shows decisions, not data centers.** A red county has paused new
   ones and a dark blue one has banned them. It says nothing about whether any data center exists or is planned there.
 
@@ -147,7 +148,7 @@ evidence is still a single newsletter or a passing mention in a news story, the 
 says so and is outlined in black.
 
 The December 2026 update was a partial refresh. It required a government record for every new
-or changed status. It found ten more moratoria in effect (three of them, and Lincolnton's,
+or changed status. It found twelve more moratoria in effect (four of them, and Lincolnton's,
 adopted before September 24 and missed or recorded as deferred) and two extensions, recorded three
 moratoria as ended (Brevard's and Mayodan's expired, Gates County's was replaced by a permanent ban), and corrected dates for several more. Votes known only
 from news stay pending and outlined in black.
@@ -156,22 +157,20 @@ from news stay pending and outlined in black.
 
 **Last full search:** September 20, 2026.
 
-**Nine searches not run:**
+**Nine searches, run on December 2.** Five regions (Wilkes to Cabarrus towns, Brunswick to Craven, Robeson to Lee, Wilson
+to Halifax, Bertie to Beaufort) and Brevard, Camden, Dunn and Wake County. They led to government records for Pitt County and
+Randleman (adopted), Elizabeth City and Edenton (votes not posted) and Lee County (a moratorium motion failed). They were web
+searches, not a check of every county's records, so this is still not a full search and the partial label stays.
 
-1. Wilkes to Cabarrus towns
-2. Brunswick to Craven
-3. Robeson to Lee
-4. Wilson to Halifax
-5. Bertie to Beaufort
-6. Brevard (its minutes were opened afterward, but no search was run)
-7. Camden (its minutes were opened; no search was run)
-8. Dunn (its minutes were opened; no search was run)
-9. Wake County
+**Meetings whose minutes were not posted on December 2:** Mount Airy (November 5), Elizabeth City and Henderson (November 9),
+Dunn and Edenton (November 10), Vance County (November 13), Pasquotank County (November 16), Chowan County (November 23)
+and Avery County (November 2). No government record that opened shows the votes reported in the news for Beaufort, Davidson, Forsyth and
+Halifax counties, Garner or Hot Springs.
 
 **Records not re-checked:** Alamance County, Apex, Asheville, Bailey, Boiling Spring Lakes, Clyde, the Eastern Band of Cherokee Indians, Edgecombe County, Farmville, Franklin, Harnett
 County, Macon County, Nashville, Newport, Sanford, Spring Hope, Surry County, Swain County,
 Waxhaw, Wilson and Woodfin. Cary was tried, but its ordinance would not open. Black
-Mountain, Lee County, Randolph County, Salisbury and Weaverville were checked only for the date of their permanent rule.
+Mountain, Randolph County, Salisbury and Weaverville were checked only for the date of their permanent rule.
 Canton, McDowell County, Statesville, Watauga County, Wendell and Whiteville were checked only in part.
 Jurisdictions listed as "no action found" were not searched one by one.
 

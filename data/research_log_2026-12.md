@@ -11,14 +11,18 @@ an agenda or packet, or an official page. News and trackers were leads. Where on
 could be opened, the record stays pending and is outlined in black. Blank dates mean the source is silent.
 
 **Limits.** This pass did not re-check every record. It covered the records due to change, the weak
-records, and a search for jurisdictions not yet listed. The web-search allowance ran out before five
-last regional searches (Wilkes to Cabarrus towns, Brunswick to Craven, Robeson to Lee, Wilson to Halifax,
-Bertie to Beaufort) and four single searches (Brevard, Camden, Dunn, Wake). So "no action found" here
-means not found, not confirmed absent. Brevard's minutes were opened later.
+records, and a search for jurisdictions not yet listed. Nine searches left over from the first session (Wilkes to Cabarrus towns,
+Brunswick to Craven, Robeson to Lee, Wilson to Halifax, Bertie to Beaufort, Brevard, Camden, Dunn and Wake) were run on December 2,
+with several queries each. They were web searches, so "no action found" here means not found, not confirmed absent.
 
-## Newly in effect (10)
+**What the nine searches found.** Government records were then opened for Pitt County and Randleman (adopted), Elizabeth City and
+Edenton (pending) and Lee County (a motion failed). Camden County: the December 7 packet lists a hearing on a data center text
+amendment and no change to the moratorium; results about a nine-month Camden extension are Camden County, Georgia.
+Brevard and Dunn: what was searched for an extension is in their rows. Wake: no county moratorium found. No other new jurisdiction turned up.
 
-Kernersville, Highlands and Butner were adopted before September 24 and had been missed. Lincolnton had
+## Newly in effect (12)
+
+Kernersville, Highlands, Butner and Randleman were adopted before September 24 and had been missed. Lincolnton had
 been recorded as deferred.
 
 | Jurisdiction | What changed | Source |
@@ -33,6 +37,8 @@ been recorded as deferred.
 | **Town of Butner** (Granville) | Adopted 2026-07-02, extended 2026-11-05 to January 8, 2028. | [Government record](https://www.butnernc.gov/AgendaCenter/ViewFile/Agenda/_12032026-37) |
 | **Town of Kernersville** (Forsyth) | Adopted 2026-08-26 for six months; it was missing from the earlier table. | [Government record](https://toknc.civicweb.net/document/113358/) |
 | **Town of Highlands** (Macon) | Adopted 2026-08-20 for 12 months; it was missing from the earlier table. | [Government record](https://www.highlandsnc.org/AgendaCenter/ViewFile/Agenda/_09172026-100?packet=true) |
+| **Pitt County** (Pitt) | Adopted 2026-11-16 for 24 months; the revised ordinance is not posted, so the end date is blank. | [Government record](https://www.pittcountync.gov/AgendaCenter/ViewFile/Minutes/_11162026-1336) |
+| **City of Randleman** (Randolph) | Adopted 2026-09-08 for one year; no start or end date is printed. | [Government record](https://www.cityofrandleman.com/September%2008%202026%20Board%20of%20Alderman%20Meeting%20Minutes.pdf?t=202610271353340) |
 
 Guilford's term (18 months, to May 5, 2028) appears only in the Rhino Times, so its end date is blank.
 Raleigh's ordinance is posted only as a draft.
@@ -99,15 +105,16 @@ No minutes say what happened. Shown as ended, unverified. The first two had a te
 | **City of Dunn** (Harnett) | A 180-day moratorium ran to November 22, 2026; the November 10 agenda lists an extension hearing, and those minutes are not posted. | [Government record](http://www.cityofdunn.org/downloads/10-13-2026-work-session-signed.pdf) |
 | **City of Mount Airy** (Surry) | News says it was lifted November 5; the minutes are not posted. | [Government record](https://www.mountairy.org/AgendaCenter/ViewFile/Agenda/_11192026-831) |
 
-## Still pending (4)
+## Still pending (5)
 
-A draft, notice or agenda was opened, but the vote is known only from news.
+Minutes, a draft, a notice or an agenda was opened, but no posted record shows the final vote.
 
 | Jurisdiction | What changed | Source |
 |---|---|---|
 | **City of Henderson** (Vance) | Draft six-month moratorium in the November 9 packet; news reports adoption. | [Government record](https://henderson.nc.gov/Documents/Government/Agenda%20%26%20Minutes/2023%20%26%202024/Agenda/November%209,%202026%20Agenda%20Packet.pdf) |
 | **Chowan County** (Chowan) | Draft one-year moratorium posted; news reports adoption November 23. | [Government record](https://www.chowancounty-nc.gov/vertical/sites/%7B10E82D50-AAE0-43D7-A98A-42E82683885E%7D/uploads/Chowan_DRAFT_-__TEMPORARY_MORATORIUM_-_DATA_CENTERS_-_10-20-26-rd_%28002%29.pdf) |
-| **Pitt County** (Pitt) | Moratorium hearing held November 16; news reports a two-year moratorium. | [Government record](https://www.pittcountync.gov/m/newsflash/home/detail/2063) |
+| **City of Elizabeth City** (Pasquotank) | Council voted October 12 to set 18 months, then called a hearing for November 9; those minutes are not posted. | [Government record](https://elizabethcitync.gov/vertical/sites/%7B81CF1C17-216A-4959-BE57-0B405379B891%7D/uploads/Minutes_-_City_Council_Regular_Session_October_12_2026_WEBV.pdf) |
+| **Town of Edenton** (Chowan) | Draft 60-day moratorium in the November 10 packet; news reports adoption. | [Government record](https://www.townofedenton.com/media/7321) |
 | **Avery County** (Avery) | Vote moved to November 2; news reports a one-year moratorium. | [Government record](https://www.averycountync.gov/Board%20Minutes%20100526.pdf?t=2026110214310156) |
 
 ## Confirmed or corrected
@@ -149,14 +156,16 @@ The status is unchanged, and the record is outlined in black with a note. No gov
 
 ## News or tracker only, not recorded
 
-- Reported adopted: Edenton, Garner, Elizabeth City (18 months, October 12),
-  Hot Springs (July 13), Randleman (September 8).
+- Reported adopted: Garner, and Hot Springs (July 13; those minutes are not posted, and the August 10, September 14 and
+  October 12 minutes mention no data center moratorium).
 - Reported rejected or failed: Davidson County (October 26).
 - Wake County: a one-year moratorium is mentioned on Kings Mountain's city page. Not confirmed.
 - Greensboro may consider an extension on December 15. Chatham County's pause is the subject of a court order dated November 20.
 
 ## Read in a government record, not recorded
 
+- **Lee County**: a motion to prepare a 180-day moratorium failed 2-5 on October 5 (added to its row). A later October 12
+  direction, reported by a tracker, was not found; the November 2 packet does not mention data centers.
 - **Lewisville** rejected a moratorium (3-3 on October 1) and on November 5 directed zoning amendments instead.
 - **Eastover** put its proposed moratorium on hold on October 13.
 - **Sparta** held a hearing on September 1, outcome not found. **Elizabethtown** posted a draft, outcome not found.
@@ -165,16 +174,16 @@ The status is unchanged, and the record is outlined in black with a note. No gov
 
 At least these adopted records: Bailey, Clyde, Swain, Apex, Harnett, Spring Hope, Woodfin, Wilson, Boiling Spring Lakes,
 Asheville, Franklin, Farmville, Nashville, Waxhaw, Alamance, Newport, Surry, Edgecombe and the Eastern
-Band of Cherokee Indians, and the rows for Sanford and Macon. Black Mountain, Weaverville, Lee, Randolph and Salisbury were
+Band of Cherokee Indians, and the rows for Sanford and Macon. Black Mountain, Weaverville, Randolph and Salisbury were
 checked only for the date of their rule. Canton, McDowell, Statesville, Watauga, Wendell and Whiteville were checked only in part.
 
 ## Could not be opened
 
-- Refused (403): Cary, Chatham, Greensboro, Statesville, Wilson, Hillsborough's website, Newport, Nashville, Waxhaw, Edenton,
+- Refused (403): Cary, Chatham, Greensboro, Statesville, Wilson, Hillsborough's website, Newport, Nashville, Waxhaw,
   Garner, Creedmoor, Mooresville's document portal, and Citizen Portal.
 - Not loading: Cary's agenda portal, Surry, Whitakers, Spring Hope, Alamance County, Beaufort County (expired certificate), Charlotte's FAQ.
-- Scans with no readable text: Columbus County's October 5 agenda and November 16 packet, Hot Springs minutes.
-- Minutes not posted: Vance (November 13), Henderson (November 9), Chowan (November 23), Pitt (November 16),
+- Scans with no readable text: Columbus County's October 5 agenda and November 16 packet.
+- Minutes not posted: Vance (November 13), Henderson (November 9), Chowan (November 23), Elizabeth City (November 9), Edenton (November 10),
   Avery (November 2), Dunn (November 10), Mount Airy (November 5), Pasquotank (November 16).
 
 ## Dates to watch
