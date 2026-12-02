@@ -83,7 +83,7 @@ A ban is not a moratorium and is counted separately.
 ## Chose permanent regulation: dates
 
 These seven were listed in August as choosing rules instead of a moratorium. No record of a moratorium in any of them was
-found, so none has a pause to end. Only Randolph County's record changed.
+found, so none has a pause to end. Randolph County's record changed, and Lee County's gained the failed October 5 motion.
 
 | Jurisdiction | Permanent rule adopted | Source |
 |---|---|---|
