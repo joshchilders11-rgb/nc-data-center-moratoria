@@ -25,7 +25,7 @@ and click any shape for its details.
 | Checked, no action found | 59 |
 | Records needing confirmation | 11 |
 | Expiration dates estimated vs. printed in source | 27 vs. 34 |
-| Records changed by research after 2026-08-29 | 51 |
+| Records changed by research after 2026-08-29 | 52 |
 <!-- stats:end -->
 
 ## Reading the map
@@ -169,9 +169,9 @@ from news stay pending and outlined in black.
 9. Wake County
 
 **Records not re-checked:** Alamance County, Apex, Asheville, Bailey, Boiling Spring Lakes, Clyde, the Eastern Band of Cherokee Indians, Edgecombe County, Farmville, Franklin, Harnett
-County, Macon County, Nashville, Newport, Randolph County, Sanford, Spring Hope, Surry County, Swain County,
+County, Macon County, Nashville, Newport, Sanford, Spring Hope, Surry County, Swain County,
 Waxhaw, Wilson and Woodfin. Cary was tried, but its ordinance would not open. Black
-Mountain, Lee County, Salisbury and Weaverville were checked only for the date of their permanent rule.
+Mountain, Lee County, Randolph County, Salisbury and Weaverville were checked only for the date of their permanent rule.
 Canton, McDowell County, Statesville, Watauga County, Wendell and Whiteville were checked only in part.
 Jurisdictions listed as "no action found" were not searched one by one.
 

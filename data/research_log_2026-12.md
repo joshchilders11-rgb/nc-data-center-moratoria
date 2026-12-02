@@ -77,7 +77,7 @@ A ban is not a moratorium and is counted separately.
 ## Chose permanent regulation: dates
 
 These seven were listed in August as choosing rules instead of a moratorium. No record of a moratorium in any of them was
-found, so none has a pause to end. The August records are unchanged.
+found, so none has a pause to end. Only Randolph County's record changed.
 
 | Jurisdiction | Permanent rule adopted | Source |
 |---|---|---|
@@ -87,7 +87,7 @@ found, so none has a pause to end. The August records are unchanged.
 | Salisbury | June 2, 2026 (Ordinance 2026-36, 4-1) | [Minutes](https://salisburync.gov/LinkClick.aspx?fileticket=94MlSqMohnM%3d&tabid=517&portalid=0&mid=1163) |
 | Sanford | April 21, 2026 | News only, no government record opened |
 | Macon County | August 11, 2026 | News only, no government record opened |
-| Randolph County | August 4, 2026 in the table; a news report says Monday, which is August 3 | News only, no government record opened |
+| Randolph County | August 3, 2026 (5-0), effective the same day. The August table has August 4 | [Minutes in the Sept 1 packet](https://randolphconc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream%28fileId=1973,plainText=false%29), [approval in the Oct 5 packet](https://randolphconc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream%28fileId=1988,plainText=false%29) |
 
 ## Outcome unclear (3)
 
@@ -165,7 +165,7 @@ The status is unchanged, and the record is outlined in black with a note. No gov
 
 At least these adopted records: Bailey, Clyde, Swain, Apex, Harnett, Spring Hope, Woodfin, Wilson, Boiling Spring Lakes,
 Asheville, Franklin, Farmville, Nashville, Waxhaw, Alamance, Newport, Surry, Edgecombe and the Eastern
-Band of Cherokee Indians, and the rows for Sanford, Macon and Randolph. Black Mountain, Weaverville, Lee and Salisbury were
+Band of Cherokee Indians, and the rows for Sanford and Macon. Black Mountain, Weaverville, Lee, Randolph and Salisbury were
 checked only for the date of their rule. Canton, McDowell, Statesville, Watauga, Wendell and Whiteville were checked only in part.
 
 ## Could not be opened

@@ -108,7 +108,7 @@ Adopting permanent rules during a pause does not end it by itself.
   passed on June 8. Brevard's end date is printed; permanent rules passed on May 18.
 - Gates County's minutes mention its moratorium but do not say in words that it ended.
 - **The seven jurisdictions that chose permanent regulation** are recorded as never having paused first, so they
-  have no pause to end and are not in this analysis. For Sanford, Macon and Randolph that rests on news. Their dates are in the [December log](../data/research_log_2026-12.md).
+  have no pause to end and are not in this analysis. For Sanford and Macon that rests on news. Their dates are in the [December log](../data/research_log_2026-12.md).
 - An extension continues the same pause. Seven pauses have been extended.
 - Surry County's pause is counted from July 21, 2026. A 60-day pause began in June, on a day the
   sources do not give, so its time so far is understated.
