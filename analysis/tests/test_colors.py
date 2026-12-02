@@ -56,3 +56,22 @@ def test_readme_badges_match_the_layer():
     readme = (REPO / "README.md").read_text(encoding="utf-8")
     for c in ACTIVE:
         assert layer.COLORS[c].strip("#") in readme, c
+
+
+def luminance(hex_color):
+    rgb = drawn(hex_color)
+    linear = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    return float(linear @ [0.2126, 0.7152, 0.0722])
+
+
+def test_popup_label_text_is_readable():
+    page = (REPO / "index.html").read_text(encoding="utf-8")
+    m = re.search(r"var DARK_TEXT = \[(.*?)\];", page)
+    dark = re.findall(r'"([^"]+)"', m.group(1)) if m else []
+    for c in ACTIVE:
+        a, b = luminance("#1F2328" if c in dark else "#FFFFFF"), luminance(layer.COLORS[c])
+        assert (max(a, b) + 0.05) / (min(a, b) + 0.05) >= 4.5, c
+
+
+def test_page_declares_an_icon():
+    assert '<link rel="icon"' in (REPO / "index.html").read_text(encoding="utf-8")

@@ -110,7 +110,7 @@ EXPIRATION_UNCONFIRMED = {
                           "The end date is not: the term was changed on the floor.",
 }
 
-COLORS = {IN_EFFECT: "#B2182B", BANNED: "#08306B", CONSIDERING: "#F0B400", ENDED_CAT: "#35978F"}
+COLORS = {IN_EFFECT: "#B2182B", BANNED: "#08306B", CONSIDERING: "#F0B400", ENDED_CAT: "#3FA399"}
 COUNTY_OPACITY = {BANNED: 0.75, CONSIDERING: 0.75, ENDED_CAT: 0.3}   # 0.45 for moratoria
 LEVEL_LABEL = {"county": "County", "municipal": "Municipality", "tribal": "Tribal nation"}
 

@@ -35,7 +35,7 @@ and click any shape for its details.
 | ![](https://img.shields.io/badge/%20-%20-B2182B?style=flat-square) | Moratorium in effect |
 | ![](https://img.shields.io/badge/%20-%20-08306B?style=flat-square) | Permanent ban in effect |
 | ![](https://img.shields.io/badge/%20-%20-F0B400?style=flat-square) | Under consideration: proposed, scheduled for a vote, or requested by residents |
-| ![](https://img.shields.io/badge/%20-%20-35978F?style=flat-square) | Ended, declined, or replaced by permanent regulation |
+| ![](https://img.shields.io/badge/%20-%20-3FA399?style=flat-square) | Ended, declined, or replaced by permanent regulation |
 | ![](https://img.shields.io/badge/%20-%20-FFFFFF?style=flat-square) | Checked, no action found |
 
 Filled shapes are county actions. Heavy outlines are city, town or tribal actions. A

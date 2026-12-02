@@ -13,6 +13,7 @@
 <meta property="og:image:width" content="1800">
 <meta property="og:image:height" content="942">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
   :root { --ink: #1f2328; --muted: #57606a; --line: #d0d7de; --panel: rgba(255, 255, 255, 0.96); }
@@ -85,9 +86,10 @@
     ["Moratorium in effect", "#B2182B"],
     ["Permanent ban in effect", "#08306B", 0.75],
     ["Under consideration", "#F0B400", 0.75],
-    ["Ended, declined, or replaced", "#35978F", 0.3],
+    ["Ended, declined, or replaced", "#3FA399", 0.3],
     ["No action found", null]
   ];
+  var DARK_TEXT = ["Under consideration", "Ended, declined, or replaced"];   // white is hard to read on these
   var COLOR = {};
   CATEGORIES.forEach(function (c) { COLOR[c[0]] = c[1]; });
 
@@ -123,7 +125,8 @@
     var color = COLOR[p.category];
     var html = ['<div class="pop"><h3>' + esc(p.name) + "</h3>",
                 '<div class="meta">' + esc(where) + "</div>",
-                color ? '<span class="cat" style="background:' + color + '">' + esc(p.category) + "</span>"
+                color ? '<span class="cat" style="background:' + color +
+                        (DARK_TEXT.indexOf(p.category) >= 0 ? ";color:#1f2328" : "") + '">' + esc(p.category) + "</span>"
                       : '<span class="cat none">' + esc(p.category) + "</span>"];
     if (p.needs_confirmation === "yes") {
       html.push('<div class="flag"><strong>Needs confirmation.</strong> ' + esc(p.confirmation_note || "") + "</div>");
