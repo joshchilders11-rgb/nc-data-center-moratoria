@@ -110,14 +110,20 @@ def paused_maps(m, shapes, s, bans):
     _save(fig, "b_paused_maps.png")
 
 
-def survival(km, s):
+def survival(km, acts, s):
     fig, ax = plt.subplots(figsize=(8, 5))
     km.plot_survival_function(ax=ax, color=BLUE, lw=2, ci_alpha=0.15, legend=False)
-    for r in s[s["observed"]].itertuples():
+    acts.plot_survival_function(ax=ax, color=INK, lw=1.5, ls="--", ci_show=False, legend=False)
+    how = {"expired": "expired", "replaced_by_ban": "replaced by a ban", "terminated": "terminated"}
+    ended = s[s["observed"]].sort_values("days")
+    for i, r in enumerate(ended.itertuples(), 1):
         months = r.days / 30.4375
         left = int(km.event_table["at_risk"].loc[:months + 1e-9].iloc[-1])
-        ax.annotate(f"{r.jurisdiction}, {r.days} days\n({left} followed this long)", (months, 1),
-                    textcoords="offset points", xytext=(6, -8), va="top", fontsize=8, color=INK)
+        y = float(km.predict(months - 0.01))                  # the level the curve steps down from
+        ax.plot(months, y, "o", color="white", mec=BLUE, ms=12, zorder=5, clip_on=False)
+        ax.text(months, y, str(i), ha="center", va="center", fontsize=8, zorder=6)
+        ax.text(10.8, 0.8 - 0.1 * i, f"{i}  {r.jurisdiction}, {r.days} days, {how[r.end_type]}\n    ({left} followed this long)",
+                va="center", fontsize=8)
     ax.axvline(24, color=ORANGE, lw=1.5, ls="--")
     ax.text(24.3, 0.02, "24 months", color=INK, va="bottom")
     ax.set_xlim(0, 30)
@@ -126,11 +132,14 @@ def survival(km, s):
     ax.set_ylabel("Share of pauses still in effect")
     ax.set_title(f"How long pauses last: {int(s['observed'].sum())} ended, {int((~s['observed']).sum())} censored",
                  loc="left", weight="bold")
+    ax.legend(handles=[Line2D([], [], color=BLUE, lw=2, label=f"All ends ({int(km.event_table['observed'].sum())}), with 95% interval"),
+                       Line2D([], [], color=INK, lw=1.5, ls="--",
+                              label=f"Ended by act or ban only ({int(acts.event_table['observed'].sum())})")],
+              loc="center left", bbox_to_anchor=(0.36, 0.28), facecolor="white", edgecolor="white", framealpha=1)
     _clean(ax)
     longest = s["days"].max() / 30.4375
     fig.text(0.12, 0.005, f"Longest pause followed: {longest:.1f} months, so nothing is known about 24 months. "
-             "The curve drops to 0 only because\none pause, Gates County, was still being followed at that point. "
-             "The shaded band is the 95% interval.", color=MUTED, fontsize=8, va="top")
+             "Both curves drop to 0 only\nbecause one pause, Gates County, was still being followed at that point.", color=MUTED, fontsize=8, va="top")
     _save(fig, "b_kaplan_meier.png")
 
 

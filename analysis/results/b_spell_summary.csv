@@ -1,11 +1,15 @@
 spells,65
-events,2
-censored,63
-censored_unknown_outcome,4
+events,3
+censored,62
+events_ended_by_act_only,1
+ended_expired,2
+ended_replaced_by_ban,1
+ended_terminated,0
+censored_unknown_outcome,3
 longest_days,308
 longest_reaches_24_months,False
 with_scheduled_days,61
 scheduled_days_median,365.0
 median_days_so_far,121.0
 scheduled_over_24_months,1
-ended_days,Gates County 308; City of Brevard 63
+ended_days,Gates County 308; City of Brevard 108; Town of Mayodan 60

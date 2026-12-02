@@ -23,8 +23,8 @@ and click any shape for its details.
 | Ended, declined, or replaced | 15 |
 | &nbsp;&nbsp;of which chose permanent regulation instead | 7 |
 | Checked, no action found | 59 |
-| Records needing confirmation | 12 |
-| Expiration dates estimated vs. printed in source | 26 vs. 34 |
+| Records needing confirmation | 11 |
+| Expiration dates estimated vs. printed in source | 27 vs. 34 |
 | Records changed by research after 2026-08-29 | 51 |
 <!-- stats:end -->
 
@@ -99,11 +99,14 @@ popups. Use the interactive map or the picture above instead.
 | [`build/render_map.py`](build/render_map.py) | Draws the picture from the layer. |
 | [`analysis/`](analysis/) | Three analyses: clustering, how long pauses last, and an exploratory model of adoption. |
 
-Both CSVs also have `scheduled_end`, `actual_end`, `end_type` (expired, repealed, replaced
-by permanent rule, or extended), `actual_end_basis` (whether the end is the date a permanent
-rule was adopted or took effect), `extension_count`, `early_end_provision` (y or n) and
-`early_end_text`. A blank means the source is silent. `actual_end` is filled for Brevard and
-Gates County, the two moratoria whose permanent replacement was found in minutes.
+Both CSVs also have `scheduled_end`, `actual_end`, `end_type`, `actual_end_basis`,
+`extension_count`, `early_end_provision` (y or n) and `early_end_text`. A blank means the source
+is silent. In the updates, `end_type` says how a moratorium ended: `expired` (its scheduled end passed and a search found no
+extension), `terminated` (ended by a council act; none so far) or `replaced_by_ban`. Adopting
+permanent rules does not end a moratorium by itself. The updates also have `extension_searched_on`
+and `extension_search`, which say when an extension was looked for and where. In the base
+table, Brevard's `end_type` still reads "replaced by permanent rule", an earlier December entry; the
+update overrides it. `actual_end` is filled for Mayodan, Brevard and Gates County.
 
 ## Rebuilding
 
@@ -145,8 +148,8 @@ says so and is outlined in black.
 
 The December 2026 update was a partial refresh. It required a government record for every new
 or changed status. It found ten more moratoria in effect (three of them, and Lincolnton's,
-adopted before September 24 and missed or recorded as deferred) and two extensions, recorded two
-moratoria as replaced (Brevard's by a permanent rule, Gates County's by a permanent ban), and corrected dates for several more. Votes known only
+adopted before September 24 and missed or recorded as deferred) and two extensions, recorded three
+moratoria as ended (Brevard's and Mayodan's expired, Gates County's was replaced by a permanent ban), and corrected dates for several more. Votes known only
 from news stay pending and outlined in black.
 
 ### What the December refresh did not cover

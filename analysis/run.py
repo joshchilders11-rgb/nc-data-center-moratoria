@@ -41,11 +41,15 @@ def main():
     sp = s.reset_index()
     sp.to_csv(RES / "b_spells.csv", index=False)
     km = clock.kaplan_meier(sp)
-    km.survival_function_.assign(at_risk=km.event_table["at_risk"]).to_csv(RES / "b_kaplan_meier.csv")
-    figures.survival(km, sp)
+    acts = clock.kaplan_meier(sp, records.ENDED_BY_ACT)
+    for fit, name in ((km, "b_kaplan_meier.csv"), (acts, "b_kaplan_meier_ended_by_act_only.csv")):
+        fit.survival_function_.assign(at_risk=fit.event_table["at_risk"], ended=fit.event_table["observed"]).to_csv(RES / name)
+    figures.survival(km, acts, sp)
     figures.durations(sp)
     sd = sp[sp["scheduled_days"].notna()]
     pd.DataFrame([{"spells": len(sp), "events": int(sp["observed"].sum()), "censored": int((~sp["observed"]).sum()),
+                   "events_ended_by_act_only": int(acts.event_table["observed"].sum()),
+                   **{f"ended_{k}": int((sp["end_type"] == k).sum()) for k in sorted(records.EVENT_TYPES)},
                    "censored_unknown_outcome": int(sp["outcome_unknown"].sum()),
                    "longest_days": int(sp["days"].max()), "longest_reaches_24_months": bool(sp["days"].max() > 730),
                    "with_scheduled_days": len(sd), "scheduled_days_median": sd["scheduled_days"].median(),

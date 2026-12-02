@@ -1,9 +1,9 @@
 jurisdiction,level,county,start,end,days,observed,outcome_unknown,end_type,scheduled_end,scheduled_days,extension_count
-Gates County,county,Gates,2025-12-17,2026-10-21,308,True,False,replaced by permanent rule,2026-12-17,365.0,0
+Gates County,county,Gates,2025-12-17,2026-10-21,308,True,False,replaced_by_ban,2026-12-17,365.0,0
 Chatham County,county,Chatham,2026-02-11,2026-12-02,294,False,False,,2027-02-11,365.0,0
 Town of Canton,municipal,Haywood,2026-02-11,2026-12-02,294,False,False,,2027-02-11,365.0,0
 City of Kings Mountain,municipal,Cleveland,2026-02-24,2026-12-02,281,False,False,,2027-08-24,,1
-City of Brevard,municipal,Transylvania,2026-03-16,2026-05-18,63,True,False,replaced by permanent rule,2026-07-02,108.0,0
+City of Brevard,municipal,Transylvania,2026-03-16,2026-07-02,108,True,False,expired,2026-07-02,108.0,0
 Town of Boone,municipal,Watauga,2026-03-23,2026-12-02,254,False,False,,2027-03-23,365.0,0
 Town of Wendell,municipal,Wake,2026-04-13,2026-12-02,233,False,False,,2026-12-31,262.0,0
 Town of Clyde,municipal,Haywood,2026-04-16,2026-12-02,230,False,False,,2027-04-16,365.0,0
@@ -17,7 +17,7 @@ Northampton County,county,Northampton,2026-05-04,2026-12-02,212,False,False,,202
 Rowan County,county,Rowan,2026-05-04,2026-12-02,212,False,False,,2027-05-04,365.0,0
 Town of Spring Hope,municipal,Nash,2026-05-04,2026-12-02,212,False,False,,2027-05-04,365.0,0
 Eastern Band of Cherokee Indians,tribal,Multiple (Qualla Boundary),2026-05-07,2026-12-02,209,False,False,,,,0
-Town of Mayodan,municipal,Rockingham,2026-05-11,2026-07-10,60,False,True,,2026-07-10,60.0,0
+Town of Mayodan,municipal,Rockingham,2026-05-11,2026-07-10,60,True,False,expired,2026-07-10,60.0,0
 Pasquotank County,county,Pasquotank,2026-05-18,2026-12-02,198,False,False,,2027-05-17,365.0,0
 Town of Bailey,municipal,Nash,2026-05-18,2026-12-02,198,False,False,,2027-03-18,304.0,0
 Town of Woodfin,municipal,Buncombe,2026-05-19,2026-12-02,197,False,False,,2027-05-19,365.0,0

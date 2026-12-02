@@ -47,19 +47,23 @@ Raleigh's ordinance is posted only as a draft.
 The news says Mount Airy lifted its moratorium on November 5. The minutes are not posted, so it needs
 confirmation and is not counted as in effect.
 
-## Replaced by a permanent rule (2)
+## Ended (3)
 
-| Jurisdiction | What changed | Source |
-|---|---|---|
-| **City of Brevard** (Transylvania) | Ordinance 2026-11 adopted March 16, 2026, printed end July 2. Replaced by Ordinance 2026-19, adopted and effective May 18, 2026. | [March 16 minutes](https://www.cityofbrevard.com/AgendaCenter/ViewFile/Minutes/_03162026-1793), [May 18 minutes](https://www.cityofbrevard.com/AgendaCenter/ViewFile/Minutes/_05182026-1821) |
-| **Gates County** (Gates) | Moratorium from December 17, 2025 (printed end December 17, 2026). A zoning amendment prohibiting data centers was adopted and effective October 21, 2026. Counted as a ban from that day. | [Moratorium ordinance](https://gatescounty.govoffice2.com/vertical/Sites/%7BC4993D33-7F3A-4388-B179-2EC1739C7E2E%7D/uploads/moratorium.adopted.12.17.2025.pdf), [Minutes in the Nov 18 packet](https://gatescountync.gov/vertical/sites/%7BC4993D33-7F3A-4388-B179-2EC1739C7E2E%7D/uploads/11-18-26packet.pdf) |
+A pause ends when it expires (the scheduled end has passed and a search found no extension), when a council formally ends it,
+or when a permanent ban takes effect. Adopting permanent rules does not end it by itself.
 
-A permanent rule or prohibition is treated as replacing the moratorium. Neither source says in words that it ended. Brevard's May 18
-ordinance does not mention the moratorium; it says its provisions control where they conflict with existing ordinances. Gates County's
-October 21 minutes say the amendment "was being considered following the adoption of a temporary moratorium".
+| Jurisdiction | How it ended | Extension search, December 2, 2026 | Source |
+|---|---|---|---|
+| **City of Brevard** (Transylvania) | Expired July 2, 2026, the end printed in Ordinance 2026-11. Permanent rules (Ordinance 2026-19) were adopted May 18. | Minutes of June 1, 5 and 15, July 20, August 3 and 17 (scans, read by OCR); committee minutes of June 22; agendas; the meeting list for May 18 to August 31; one web search. Nothing found. | [March 16 minutes](https://www.cityofbrevard.com/AgendaCenter/ViewFile/Minutes/_03162026-1793), [May 18 minutes](https://www.cityofbrevard.com/AgendaCenter/ViewFile/Minutes/_05182026-1821), [June 15 minutes](https://www.cityofbrevard.com/AgendaCenter/ViewFile/Minutes/_06152026-1837) |
+| **Town of Mayodan** (Rockingham) | Expired July 10, 2026: "sixty (60) days from the date of adoption", May 11. The calendar date is counted, not printed. Permanent rules were adopted June 8. | Minutes of June 8, July 13, August 10 and September 14; packets for July through November; one web search. Nothing found. | [May 11 minutes](https://irp.cdn-website.com/815bdd17/files/uploaded/Minutes-Reg-5-11-2026.pdf), [May packet](https://irp.cdn-website.com/815bdd17/files/uploaded/May+packet+2.pdf), [June 8 minutes](https://irp.cdn-website.com/815bdd17/files/uploaded/Minutes-Reg-6-8-2026.pdf) |
+| **Gates County** (Gates) | Replaced by a permanent ban on October 21, 2026. Moratorium from December 17, 2025, printed end December 17, 2026. | Not needed. | [Moratorium ordinance](https://gatescounty.govoffice2.com/vertical/Sites/%7BC4993D33-7F3A-4388-B179-2EC1739C7E2E%7D/uploads/moratorium.adopted.12.17.2025.pdf), [Minutes in the Nov 18 packet](https://gatescountync.gov/vertical/sites/%7BC4993D33-7F3A-4388-B179-2EC1739C7E2E%7D/uploads/11-18-26packet.pdf) |
 
-**Correction:** an earlier version of this log said neither set of minutes mentions the moratorium. Gates County's does. The county's
-posted moratorium now carries printed dates, linked above; the copy shows no signatures.
+Gates County's October 21 minutes say the amendment "was being considered following the adoption of a temporary moratorium". They do not
+say in words that the moratorium ended.
+
+**Corrections:** earlier versions of this log recorded Brevard as ended on May 18, 2026, when its permanent rule was adopted; left Mayodan's end
+blank; and said neither Brevard's nor Gates County's minutes mention the moratorium (Gates County's do). The
+county's posted moratorium carries printed dates, linked above; the copy shows no signatures.
 
 ## Permanent bans (2)
 
@@ -85,15 +89,14 @@ found, so none has a pause to end. The August records are unchanged.
 | Macon County | August 11, 2026 | News only, no government record opened |
 | Randolph County | August 4, 2026 in the table; a news report says Monday, which is August 3 | News only, no government record opened |
 
-## Ended or unclear (4)
+## Outcome unclear (3)
 
-No minutes say what happened. Shown as ended, unverified. The first three had a term that ran out.
+No minutes say what happened. Shown as ended, unverified. The first two had a term that ran out, and an extension cannot be ruled out.
 
 | Jurisdiction | What changed | Source |
 |---|---|---|
-| **Vance County** (Vance) | Adopted 2026-09-14 to November 13, 2026; a one-month extension is reported but not confirmed. | [Government record](https://www.vancecounty.org/wp-content/uploads/2026/09/Masterfile-1-4.pdf) |
-| **Town of Mayodan** (Rockingham) | A 60-day moratorium adopted 2026-05-11; its outcome is not recorded. The ordinance, as printed unsigned in the [May packet](https://irp.cdn-website.com/815bdd17/files/uploaded/May+packet+2.pdf), ends early only by repeal. Rules passed June 8 and no repeal is recorded, so it is not counted as ended. | [Government record](https://irp.cdn-website.com/815bdd17/files/uploaded/Minutes-Reg-5-11-2026.pdf) |
-| **City of Dunn** (Harnett) | A 180-day moratorium ran to November 22, 2026; whether it was extended is unknown. | [Government record](http://www.cityofdunn.org/downloads/10-13-2026-work-session-signed.pdf) |
+| **Vance County** (Vance) | Adopted 2026-09-14 to November 13, 2026; a one-month extension is proposed in the county's notice and reported in the news, but the November 13 minutes are not posted. | [Government record](https://www.vancecounty.org/wp-content/uploads/2026/09/Masterfile-1-4.pdf) |
+| **City of Dunn** (Harnett) | A 180-day moratorium ran to November 22, 2026; the November 10 agenda lists an extension hearing, and those minutes are not posted. | [Government record](http://www.cityofdunn.org/downloads/10-13-2026-work-session-signed.pdf) |
 | **City of Mount Airy** (Surry) | News says it was lifted November 5; the minutes are not posted. | [Government record](https://www.mountairy.org/AgendaCenter/ViewFile/Agenda/_11192026-831) |
 
 ## Still pending (4)

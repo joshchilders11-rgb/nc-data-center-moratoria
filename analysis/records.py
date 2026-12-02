@@ -10,8 +10,9 @@ sys.path.insert(0, str(ROOT / "build"))
 import build_layer as bl  # noqa: E402
 
 CUTOFF = bl.STATUS_AS_OF
-EVENT_TYPES = {"expired", "repealed", "replaced by permanent rule"}
-MORATORIUM_STATUSES = {"adopted", "adopted_unverified", "expired_superseded", "expired_unverified",
+ENDED_BY_ACT = {"terminated", "replaced_by_ban"}
+EVENT_TYPES = ENDED_BY_ACT | {"expired"}
+MORATORIUM_STATUSES = {"adopted", "adopted_unverified", "expired", "expired_superseded", "expired_unverified",
                        "replaced_by_ban"}
 
 # Records whose outcome is unconfirmed but whose printed end has not passed. Each is followed only to
@@ -42,14 +43,19 @@ def bans(df):
     return b
 
 
+def parse_search_date(r):
+    """When the search for an extension was made, or None unless what was searched is recorded too."""
+    return None if pd.isna(r.get("extension_search")) else bl.parse_date(r.get("extension_searched_on"))
+
+
 def spell(r, cutoff):
     """One continuous pause. Extensions stay in the same spell.
 
-    An end counts as an event only when a source gives it (actual_end and an end_type in
-    EVENT_TYPES). A pause replaced by a permanent rule ended when that rule was adopted or took
-    effect; actual_end_basis says which. A pause whose last known end date has passed with no source
-    on what happened next is censored at that date, because it was in effect until then and nothing
-    is known after.
+    A pause ends in one of three ways, recorded in end_type: expired (the scheduled end passed and a
+    recorded search found no extension), terminated (ended by a council act) or replaced_by_ban.
+    Adopting permanent rules does not end a pause by itself. A pause whose last known end date has
+    passed but whose extension cannot be ruled out is censored at that date, because it was in effect
+    until then and nothing is known after.
     """
     start = bl.parse_date(r["effective_date"]) or bl.parse_date(r["adopted_date"])
     if start is None or start > cutoff:
@@ -58,6 +64,10 @@ def spell(r, cutoff):
     if scheduled is None and not pd.isna(r["duration_days"]):
         # Used here only to know when a stated term ran out; it is never written to the data.
         scheduled = start + timedelta(days=int(float(r["duration_days"])))
+    if str(r["end_type"]) == "expired":
+        searched = parse_search_date(r)
+        if actual is None or actual != scheduled or searched is None or searched <= actual:
+            raise ValueError(f"{r['jurisdiction']}: recorded as expired without its scheduled end and a later extension search")
     observed = actual is not None and actual <= cutoff and r["end_type"] in EVENT_TYPES
     last_known = LAST_KNOWN_IN_EFFECT.get(r["jurisdiction"]) or scheduled
     unknown = not observed and last_known is not None and last_known < cutoff

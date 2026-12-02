@@ -16,7 +16,7 @@ python3.12 -m venv .venv && .venv/bin/pip install -r analysis/requirements.txt
 and set `CENSUS_API_KEY`.
 
 **What counts as a moratorium here.** Records adopted by a government, with a source. That includes
-four whose outcome is unknown. **A permanent ban is not a pause.** Clay County's ordinance was a prohibition from
+three whose outcome is unknown. **A permanent ban is not a pause.** Clay County's ordinance was a prohibition from
 the start (January 8, 2026), so it has no pause and is left out of the pause lengths and the paused area. Gates County is a pause
 until October 21, 2026 and a ban after that. Bans are counted separately. Votes known only from news (Beaufort, Chowan, Pitt and Avery
 counties, for example) are not counted, so the totals are low if those reports are right.
@@ -72,29 +72,41 @@ over 565 square miles, 1.1% of the state. They are drawn separately and are not 
 
 ![Kaplan-Meier](figures/b_kaplan_meier.png)
 
-**There is very little to go on.** Of 65 dated pauses, **two have ended and 63 are censored** (still
+**There is very little to go on.** Of 65 dated pauses, **three have ended and 62 are censored** (still
 running, or lost track of). Nothing can be said about 24 months: the longest pause still running has lasted 9.7 months.
+
+A pause ends in one of three ways, recorded in `end_type`:
+
+- **expired**: the scheduled end passed, and a recorded search found no extension. The end is the scheduled end.
+- **terminated**: a council formally repealed or ended it. None found.
+- **replaced_by_ban**: a permanent ban took effect.
+
+Adopting permanent rules during a pause does not end it by itself.
 
 | Ended | In effect | Days | Scheduled days | How it ended |
 |---|---|---:|---:|---|
-| City of Brevard | March 16 to May 18, 2026 | 63 | 108 | Permanent rule, adopted and effective the same day |
-| Gates County | December 17, 2025 to October 21, 2026 | 308 | 365 | Permanent prohibition, adopted and effective the same day |
+| Town of Mayodan | May 11 to July 10, 2026 | 60 | 60 | Expired; no extension found |
+| City of Brevard | March 16 to July 2, 2026 | 108 | 108 | Expired; no extension found |
+| Gates County | December 17, 2025 to October 21, 2026 | 308 | 365 | Replaced by a permanent ban |
 
-- A pause replaced by a permanent rule or prohibition counts as ended, on the date its source gives:
-  adoption or effective date. `actual_end_basis` in the data says which. For both, they are the same day.
-- **The curve falls to zero at 308 days only because Gates County's was the one pause followed that long.** It does
-  not mean pauses end at ten months. Before that day the curve is 0.98, after one end among the 57 pauses followed for 63 days.
-- 59 were still in effect on December 2. The other four are censored because no minutes say what happened. Dunn, Mayodan
-  and Vance County are censored on the day their last known term ended. Mount Airy is censored on
-  November 5, the date news says it was lifted; the minutes of that meeting are not posted.
-- **Mayodan stays censored.** Its ordinance, as printed unsigned in the May 2026 packet, lasts 60 days unless repealed earlier or extended. It has
-  no clause ending it when rules are adopted. Permanent rules passed on June 8, during the pause, but the minutes record no
-  repeal and do not say it ended.
-- **Brevard and Gates are the weak points of that test.** Brevard's moratorium ordinance says it runs to July 2 "unless earlier
-  ended by act of City Council". The May 18 ordinance that replaced it does not mention the moratorium; it says only that its provisions
-  control where they conflict with existing ordinances. For Gates, the minutes mention the moratorium but do not say it ended. Both are counted as ended
-  because a permanent rule or prohibition replaced them. Without Brevard there would be one event, Gates, and the curve would stay
-  at 1.00 until day 308.
+| Survival estimate | Ended | Censored | Share still in effect after 108 days | After 308 days |
+|---|---:|---:|---:|---:|
+| **All three kinds of end (main result)** | 3 | 62 | 0.96 | 0 |
+| Ended by an act or a ban only | 1 | 64 | 1.00 | 0 |
+
+- All three kinds are the main result because every expiration has a recorded search. What was searched is in
+  `extension_search`, and when in `extension_searched_on`, in [`../data/research_updates.csv`](../data/research_updates.csv).
+- In the second version Mayodan and Brevard are censored on the day they ran out.
+- **Both curves fall to zero at 308 days only because Gates County's was the one pause followed that long.** It does
+  not mean pauses end at ten months. After 108 days, 38 pauses were still being followed.
+- **Four pauses were scheduled to end before December 2.** For two (Dunn, November 22; Vance County, November 13) an
+  extension cannot be ruled out: the minutes of Dunn's November 10 hearing and Vance's November 13 meeting are not posted. They are
+  censored on those days. News reports Vance's was extended to December 13.
+- Mount Airy is censored on November 5, the date news says it was lifted; the minutes of that meeting are not posted.
+  The other 59 were still in effect on December 2.
+- Mayodan's end date is counted: the ordinance says sixty days from adoption and prints no calendar date. Permanent rules
+  passed on June 8. Brevard's end date is printed; permanent rules passed on May 18.
+- Gates County's minutes mention its moratorium but do not say in words that it ended.
 - **The seven jurisdictions that chose permanent regulation** are recorded as never having paused first, so they
   have no pause to end and are not in this analysis. For Sanford, Macon and Randolph that rests on news. Their dates are in the [December log](../data/research_log_2026-12.md).
 - An extension continues the same pause. Seven pauses have been extended.
@@ -105,8 +117,8 @@ running, or lost track of). Nothing can be said about 24 months: the longest pau
 
 ![Scheduled against time so far](figures/b_scheduled_vs_realized.png)
 
-Two pauses have a sourced end, and both ended early: Brevard's after 63 of 108 days (its printed dates; it was presented as
-90 days) and Gates County's after 308 of 365. Two cases say nothing about pauses in general. For the rest, the
+Three pauses have ended. Mayodan's and Brevard's ran their full scheduled length, 60 and 108 days (Brevard's was presented as
+90 days), and Gates County's ended after 308 of 365. Three cases say nothing about pauses in general. For the rest, the
 chart shows time so far against scheduled length. Among the 61 pauses with a stated length, the
 median schedule is 12 months. Four are scheduled for 24 months or longer. The longest is Northampton
 County's, at 32 months, ending January 4, 2029.

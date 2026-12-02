@@ -46,7 +46,8 @@ BASE_RESEARCH_DATE = date(2026, 8, 29)
 STATUS_AS_OF = date(2026, 12, 2)
 LAST_FULL_SEARCH = date(2026, 9, 20)
 UPDATE_COLUMNS = ["update_kind", "researched_on", "change_summary",
-                  "needs_confirmation", "expiration_note"]
+                  "needs_confirmation", "expiration_note",
+                  "extension_searched_on", "extension_search"]
 
 CENSUS = {
     "county": "https://www2.census.gov/geo/tiger/GENZ2021/shp/cb_2021_us_county_20m.zip",
@@ -64,6 +65,7 @@ STATUS_MEANING = {
     "adopted": IN_FORCE_UNTIL_EXPIRY,
     "permanent_ban": IN_FORCE_INDEFINITE,
     "replaced_by_ban": IN_FORCE_INDEFINITE,   # a moratorium that ended when a ban replaced it
+    "expired": ENDED,                     # scheduled end passed; a search found no extension
     "expired_superseded": ENDED,
     "expired_unverified": UNDETERMINED,   # term ran out; renewal unknown
     "adopted_unverified": UNDETERMINED,
@@ -81,7 +83,7 @@ ENDED_CAT = "Ended, declined, or replaced"
 NO_ACTION = "No action found"
 UNDER_CONSIDERATION = {"proposed", "pending_vote", "pending_second_reading",
                        "studying", "citizen_request", "deferred"}
-DECLINED_OR_ENDED = {"rejected", "regulated_no_moratorium", "expired_superseded",
+DECLINED_OR_ENDED = {"rejected", "regulated_no_moratorium", "expired", "expired_superseded",
                      "expired_unverified"}
 ASSERTS_ADOPTION = {"adopted", "adopted_unverified"}
 BANS = {"permanent_ban", "replaced_by_ban"}

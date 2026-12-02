@@ -27,7 +27,7 @@ def test_running_moratorium_is_censored_at_the_cutoff():
 
 
 def test_sourced_end_is_an_event():
-    s = records.spell(row(actual_end="2026-05-01", end_type="repealed"), CUT)
+    s = records.spell(row(actual_end="2026-05-01", end_type="terminated"), CUT)
     assert s["observed"] and s["end"] == date(2026, 5, 1) and s["days"] == 120
 
 
@@ -108,16 +108,54 @@ def test_unincorporated_union_never_exceeds_the_state():
     assert m["pct_of_state"].between(0, 100).all() and (m["moratoria"] == m["county"] + m["municipal"] + m["tribal"]).all()
 
 
-def test_replaced_pauses_are_events_on_the_date_the_permanent_rule_took_effect():
+def test_every_ended_pause_has_its_type_and_date():
     s = records.spells().set_index("jurisdiction")
-    for name, end in {"City of Brevard": date(2026, 5, 18), "Gates County": date(2026, 10, 21)}.items():
-        assert s.loc[name, "observed"] and s.loc[name, "end"] == end, name
-    assert s["observed"].sum() == 2
+    ended = s[s["observed"]]
+    assert dict(zip(ended.index, zip(ended["end_type"], ended["end"]))) == {
+        "Town of Mayodan": ("expired", date(2026, 7, 10)), "City of Brevard": ("expired", date(2026, 7, 2)),
+        "Gates County": ("replaced_by_ban", date(2026, 10, 21))}
+
+
+def test_adopting_permanent_rules_does_not_end_a_pause():
+    s = records.spell(row(actual_end="2026-05-01", end_type="replaced by permanent rule", expiration_date="2027-01-01"), CUT)
+    assert not s["observed"] and s["end"] == CUT
+
+
+EXPIRED = dict(end_type="expired", actual_end="2026-06-01", scheduled_end="2026-06-01", expiration_date="2026-06-01",
+               extension_searched_on="2026-12-02", extension_search="minutes of June to August")
+
+
+def test_an_expired_pause_is_an_event_at_its_scheduled_end():
+    s = records.spell(row(**EXPIRED), CUT)
+    assert s["observed"] and s["end"] == date(2026, 6, 1) and s["end_type"] == "expired"
+
+
+@pytest.mark.parametrize("bad", [dict(extension_searched_on=None), dict(extension_search=None),
+                                 dict(actual_end="2026-05-30"), dict(extension_searched_on="2026-05-01")])
+def test_an_expiration_without_a_recorded_search_after_its_end_is_refused(bad):
+    with pytest.raises(ValueError):
+        records.spell(row(**{**EXPIRED, **bad}), CUT)
+
+
+def test_every_pause_scheduled_to_end_before_the_cutoff_has_a_recorded_extension_search():
+    df = records.load().set_index("jurisdiction")
+    s = records.spells()
+    due = s[[d is not None and d < records.CUTOFF for d in s["scheduled_end"]]]["jurisdiction"]
+    assert set(due) == {"City of Brevard", "Town of Mayodan", "City of Dunn", "Vance County"}
+    assert df.loc[list(due), ["extension_searched_on", "extension_search"]].notna().all().all()
+
+
+def test_survival_is_run_with_and_without_expirations():
+    s = records.spells()
+    every, acts = clock.kaplan_meier(s), clock.kaplan_meier(s, records.ENDED_BY_ACT)
+    assert int(every.event_table["observed"].sum()) == 3 and int(acts.event_table["observed"].sum()) == 1
+    assert every.event_table["removed"].sum() == acts.event_table["removed"].sum() == len(s)
+    assert acts.predict(200 / 30.4375) == 1 and every.predict(200 / 30.4375) < 1
 
 
 def test_unconfirmed_ends_stay_censored():
     s = records.spells().set_index("jurisdiction")
-    assert not s.loc[["Vance County", "City of Dunn", "Town of Mayodan", "City of Mount Airy"], "observed"].any()
+    assert not s.loc[["Vance County", "City of Dunn", "City of Mount Airy"], "observed"].any()
 
 
 def test_mount_airy_is_followed_only_to_the_last_day_it_is_known_in_effect():
@@ -181,11 +219,6 @@ def test_the_map_puts_bans_in_their_own_category():
     df = records.load()
     df["cat"] = [bl.category(r["status"], bl.in_effect(r, bl.STATUS_AS_OF)) for _, r in df.iterrows()]
     assert set(df.loc[df["cat"] == bl.BANNED, "jurisdiction"]) == {"Clay County", "Gates County"}
-
-
-def test_mayodan_stays_censored_at_the_end_of_its_60_days():
-    r = records.spells().set_index("jurisdiction").loc["Town of Mayodan"]
-    assert not r["observed"] and r["end"] == date(2026, 7, 10)
 
 
 def test_odds_ratio_is_reported_per_20_points():

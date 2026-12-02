@@ -68,5 +68,7 @@ def monthly(df):
     return pd.DataFrame(rows), shapes, s
 
 
-def kaplan_meier(s):
-    return KaplanMeierFitter().fit(s["days"] / 30.4375, s["observed"], label="Share of pauses still in effect")
+def kaplan_meier(s, end_types=records.EVENT_TYPES):
+    """Survival of pauses. An end whose type is not in end_types is censored on its date."""
+    return KaplanMeierFitter().fit(s["days"] / 30.4375, s["observed"] & s["end_type"].isin(end_types),
+                                   label="Share of pauses still in effect")
