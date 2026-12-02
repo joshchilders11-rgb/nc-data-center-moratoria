@@ -24,8 +24,8 @@ def union_area(shapes):
 
 
 def footprints(df):
-    """One shape per moratorium, in an equal-area projection, with no land counted twice."""
-    m = records.moratoria(df)
+    """One shape per moratorium or ban, in an equal-area projection, with no land counted twice."""
+    m = df[df["status"].isin(records.MORATORIUM_STATUSES | bl.BANS)].copy()
     towns = records.places().to_crs(EQUAL_AREA)
     m["geometry"] = bl.match_geometry(m).to_crs(EQUAL_AREA)
     g = gpd.GeoDataFrame(m, geometry="geometry", crs=EQUAL_AREA)
@@ -51,16 +51,20 @@ def in_force(s, day):
 def monthly(df):
     shapes = footprints(df).set_index("jurisdiction")
     s = records.spells(records.moratoria(df)).set_index("jurisdiction")
+    banned = records.bans(df).set_index("jurisdiction")["start"]
     state = union_area(records.counties().to_crs(EQUAL_AREA).geometry)
     rows = []
     for day in month_ends():
         on = [j for j, r in s.iterrows() if in_force(r, day)]
         g = shapes.loc[on]
+        ban = shapes.loc[[j for j, start in banned.items() if start <= day]]
         rows.append({"date": day, "moratoria": len(on), "county": int((g["level"] == "county").sum()),
                      "municipal": int((g["level"] == "municipal").sum()),
                      "tribal": int((g["level"] == "tribal").sum()),
                      "sq_mi": union_area(g.geometry) / M2_PER_SQMI,
-                     "pct_of_state": 100 * union_area(g.geometry) / state})
+                     "pct_of_state": 100 * union_area(g.geometry) / state,
+                     "bans": len(ban), "ban_sq_mi": union_area(ban.geometry) / M2_PER_SQMI,
+                     "ban_pct_of_state": 100 * union_area(ban.geometry) / state})
     return pd.DataFrame(rows), shapes, s
 
 

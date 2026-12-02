@@ -82,7 +82,8 @@
 
   // Legend swatches mirror style() in build/build_layer.py.
   var CATEGORIES = [
-    ["Moratorium or ban in effect", "#B2182B"],
+    ["Moratorium in effect", "#B2182B"],
+    ["Permanent ban in effect", "#08306B", 0.75],
     ["Under consideration", "#8073AC"],
     ["Ended, declined, or replaced", "#758CA3"],
     ["No action found", null]
@@ -104,7 +105,7 @@
   function legend() {
     var rows = CATEGORIES.map(function (c) {
       var sw = c[1]
-        ? "background:" + hexAlpha(c[1], 0.45) + ";border:1px solid #fff"
+        ? "background:" + hexAlpha(c[1], c[2] || 0.45) + ";border:1px solid #fff"
         : "background:#fff;border:1px solid #b0b8c0";
       return '<div class="row"><span class="sw" style="' + sw + '"></span>' + esc(c[0]) + "</div>";
     });
@@ -203,8 +204,9 @@
         return new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
       };
       document.getElementById("headline").textContent =
-        s.by_category["Moratorium or ban in effect"] +
-        " moratoria or bans in effect, " + s.in_effect_needing_confirmation + " of them still needing confirmation. Partial update " + fmt(s.status_as_of) +
+        s.by_category["Moratorium in effect"] + " moratoria in effect, " +
+        s.in_effect_needing_confirmation + " of them still needing confirmation, and " +
+        s.by_category["Permanent ban in effect"] + " permanent bans. Partial update " + fmt(s.status_as_of) +
         "; every county last searched " + fmt(s.last_full_search) + ".";
     })
     .catch(function () { document.getElementById("headline").textContent = ""; });

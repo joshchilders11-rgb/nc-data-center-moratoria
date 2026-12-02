@@ -141,3 +141,57 @@ def test_every_sourced_end_says_which_date_it_is():
 def test_unconfirmed_outcome_with_no_known_last_day_is_refused():
     with pytest.raises(ValueError):
         records.spell(row(status="expired_unverified", expiration_date="2027-06-01"), CUT)
+
+
+def test_bans_are_counted_from_the_day_they_took_effect_and_never_as_pauses():
+    df = records.load()
+    b = records.bans(df).set_index("jurisdiction")["start"]
+    assert b.to_dict() == {"Clay County": date(2026, 1, 8), "Gates County": date(2026, 10, 21)}
+    assert "Clay County" not in set(records.spells()["jurisdiction"])
+
+
+def test_a_ban_with_no_dated_start_is_refused():
+    with pytest.raises(ValueError):
+        records.bans(pd.DataFrame([row(status="replaced_by_ban", actual_end=None)]))
+
+
+def test_gates_is_paused_until_its_ban_and_banned_after():
+    df = records.load()
+    s = records.spells().set_index("jurisdiction").loc["Gates County"]
+    start = records.bans(df).set_index("jurisdiction").loc["Gates County", "start"]
+    assert (s["start"], s["end"], s["observed"], start) == (date(2025, 12, 17), date(2026, 10, 21), True, date(2026, 10, 21))
+    for day in (date(2026, 10, 20), date(2026, 10, 21)):
+        assert clock.in_force(s, day) != (start <= day)
+
+
+def test_monthly_counts_bans_apart_from_pauses():
+    m, shapes, s = clock.monthly(records.load())
+    m = m.set_index("date")
+    assert [m.loc[d, "bans"] for d in (date(2025, 12, 31), date(2026, 1, 31), date(2026, 9, 30), date(2026, 10, 31))] == [0, 1, 1, 2]
+    assert m.loc[date(2026, 10, 31), "ban_sq_mi"] > m.loc[date(2026, 9, 30), "ban_sq_mi"] > 0
+    assert "Clay County" not in s.index and shapes.loc["Clay County"].geometry.area > 0
+    one = clock.union_area(shapes.loc[["Clay County"]].geometry) / clock.M2_PER_SQMI
+    assert m.loc[date(2026, 9, 30), "ban_sq_mi"] == pytest.approx(one)
+
+
+def test_the_map_puts_bans_in_their_own_category():
+    bl = records.bl
+    assert bl.category("permanent_ban", True) == bl.category("replaced_by_ban", True) == bl.BANNED != bl.IN_EFFECT
+    assert bl.category("adopted", True) == bl.IN_EFFECT
+    df = records.load()
+    df["cat"] = [bl.category(r["status"], bl.in_effect(r, bl.STATUS_AS_OF)) for _, r in df.iterrows()]
+    assert set(df.loc[df["cat"] == bl.BANNED, "jurisdiction"]) == {"Clay County", "Gates County"}
+
+
+def test_mayodan_stays_censored_at_the_end_of_its_60_days():
+    r = records.spells().set_index("jurisdiction").loc["Town of Mayodan"]
+    assert not r["observed"] and r["end"] == date(2026, 7, 10)
+
+
+def test_odds_ratio_is_reported_per_20_points():
+    import run
+    df, pop = records.load(), run.county_population()
+    t = run.hazard_table(df, True, ("neighbour_share", "t", "log_population")).set_index("term")
+    raw = hazard.fit(hazard.panel(df, pop)).params["neighbour_share"]
+    assert t.loc["neighbour_share_per_20_points", "odds_ratio"] == pytest.approx(np.exp(raw * 0.2), rel=1e-4)
+    assert "neighbour_share" not in t.index

@@ -13,7 +13,7 @@ import records
 
 FIG = Path(__file__).resolve().parent / "figures"
 INK, MUTED, GRID = "#1a1a1a", "#5f6368", "#e3e3e0"
-BLUE, ORANGE, LAND = "#0072B2", "#D55E00", "#f1f1ee"
+BLUE, ORANGE, BAN, LAND = "#0072B2", "#D55E00", "#1a1a1a", "#f1f1ee"
 plt.rcParams.update({"font.size": 9, "text.color": INK, "axes.labelcolor": INK, "xtick.color": MUTED,
                      "ytick.color": MUTED, "figure.facecolor": "white"})
 
@@ -55,26 +55,31 @@ def paused_curve(m):
     x = pd.to_datetime(m["date"])
     ax.plot(x, m["pct_of_state"], color=BLUE, lw=2, marker="o", ms=4)
     ax.set_ylabel("Share of NC area (%)")
-    ax.set_ylim(0)
-    ax.set_title("Area under a moratorium, month end", loc="left", weight="bold")
+    ax.set_ylim(0, 28)
+    ax.plot(x, m["ban_pct_of_state"], color=BAN, lw=2, ls="--", marker="^", ms=4)
+    ax.set_title("Area under a moratorium or a permanent ban, month end", loc="left", weight="bold")
     last = m.iloc[-1]
     ax.annotate(f"{last.pct_of_state:.0f}%  ({last.sq_mi:,.0f} sq mi)", (x.iloc[-1], last.pct_of_state),
                 textcoords="offset points", xytext=(-4, 8), ha="right", weight="bold")
     ax2.plot(x, m["county"], color=BLUE, lw=2, marker="o", ms=4)
     ax2.plot(x, m["municipal"], color=ORANGE, lw=2, marker="s", ms=4)
+    ax2.plot(x, m["bans"], color=BAN, lw=2, ls="--", marker="^", ms=4)
+    ax.annotate(f"Bans: {last.ban_pct_of_state:.1f}%  ({last.ban_sq_mi:,.0f} sq mi)", (x.iloc[-1], last.ban_pct_of_state),
+                textcoords="offset points", xytext=(-4, 8), ha="right")
     ax2.set_ylim(0)
-    ax2.set_ylabel("Moratoria in effect")
-    ax2.legend(handles=[Line2D([], [], color=BLUE, marker="o", label="County"),
-                        Line2D([], [], color=ORANGE, marker="s", label="Municipal")], frameon=False, loc="upper left")
+    ax2.set_ylabel("Number in effect")
+    ax2.legend(handles=[Line2D([], [], color=BLUE, marker="o", label="County moratoria"),
+                        Line2D([], [], color=ORANGE, marker="s", label="Municipal moratoria"),
+                        Line2D([], [], color=BAN, ls="--", marker="^", label="Permanent bans (Clay and Gates counties)")], frameon=False, loc="upper left")
     ax2.xaxis.set_major_formatter(mdates.DateFormatter("%b %Y"))
     for a in (ax, ax2):
         _clean(a)
-    fig.text(0.12, 0.0, "County pauses count only land outside incorporated places. Overlapping pauses count land once.\n"
-             "Extraterritorial jurisdictions are left out. Undated records are left out.", color=MUTED, fontsize=8)
+    fig.text(0.12, 0.0, "Bans are not in the moratorium lines. County land leaves out incorporated places.\n"
+             "Overlapping pauses count land once. Extraterritorial jurisdictions are left out. Undated records are left out.", color=MUTED, fontsize=8)
     _save(fig, "b_paused_curve.png")
 
 
-def paused_maps(m, shapes, s):
+def paused_maps(m, shapes, s, bans):
     days = [d for d in m["date"] if d != records.CUTOFF]      # whole months only
     cols = 4
     rows = -(-len(days) // cols)
@@ -92,11 +97,15 @@ def paused_maps(m, shapes, s):
             t = g[g["level"] == "municipal"]
             if len(t):
                 t.plot(ax=ax, color=ORANGE, lw=0)
+        ban = list(bans.loc[bans["start"] <= day, "jurisdiction"])
+        if ban:
+            shapes.loc[ban].plot(ax=ax, color=BAN, lw=0)
         ax.set_title(f"{day:%b %-d, %Y}  ({len(on)})", fontsize=9)
     fig.legend(handles=[Patch(color=BLUE, label="County or tribal land paused"),
                         Patch(color=ORANGE, label="Municipality paused"),
-                        Patch(facecolor=LAND, edgecolor=MUTED, label="Not paused")],
-               loc="lower center", ncol=3, frameon=False)
+                        Patch(color=BAN, label="Permanently banned (not counted as paused)"),
+                        Patch(facecolor=LAND, edgecolor=MUTED, label="Neither")],
+               loc="lower center", ncol=4, frameon=False)
     fig.suptitle("Where new data centers were paused, by month (number of moratoria in effect)", weight="bold", y=0.99)
     _save(fig, "b_paused_maps.png")
 

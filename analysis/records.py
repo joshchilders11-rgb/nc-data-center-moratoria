@@ -11,7 +11,8 @@ import build_layer as bl  # noqa: E402
 
 CUTOFF = bl.STATUS_AS_OF
 EVENT_TYPES = {"expired", "repealed", "replaced by permanent rule"}
-MORATORIUM_STATUSES = {"adopted", "adopted_unverified", "expired_superseded", "expired_unverified"}
+MORATORIUM_STATUSES = {"adopted", "adopted_unverified", "expired_superseded", "expired_unverified",
+                       "replaced_by_ban"}
 
 # Records whose outcome is unconfirmed but whose printed end has not passed. Each is followed only to
 # the last day a government record shows it in effect. Mount Airy: the agenda of that day's meeting
@@ -28,6 +29,17 @@ def load():
 def moratoria(df):
     """Records that are, or were, a moratorium. Clay County's permanent ban is not a pause."""
     return df[df["status"].isin(MORATORIUM_STATUSES)].copy()
+
+
+def bans(df):
+    """Permanent bans and the day each took effect. A ban is not a pause and has no spell."""
+    b = df[df["status"].isin(bl.BANS)].copy()
+    replaced = b["status"] == "replaced_by_ban"
+    b["start"] = [bl.parse_date(r["actual_end"]) if rep else bl.parse_date(r["effective_date"]) or bl.parse_date(r["adopted_date"])
+                  for rep, (_, r) in zip(replaced, b.iterrows())]
+    if b["start"].isna().any():
+        raise ValueError("a ban has no dated start")
+    return b
 
 
 def spell(r, cutoff):

@@ -12,18 +12,19 @@ and click any shape for its details.
 <!-- stats:start -->
 | Partial update 2026-12-02; last full search 2026-09-20 | |
 |---|---:|
-| **Moratoria or bans in effect** | **61** |
+| **Moratoria in effect** | **60** |
 | &nbsp;&nbsp;of which still need confirmation | 1 |
-| &nbsp;&nbsp;county / municipal / tribal | 25 / 35 / 1 |
-| Counties containing one | 44 of 100 |
+| &nbsp;&nbsp;county / municipal / tribal | 24 / 35 / 1 |
+| Counties containing one | 43 of 100 |
+| **Permanent bans in effect** (not moratoria, counted separately) | **2** |
 | Adopted in August 2026 alone | 17 |
 | Adopted after 2026-08-29 | 13 |
 | Under consideration | 10 |
-| Ended, declined, or replaced | 16 |
+| Ended, declined, or replaced | 15 |
 | &nbsp;&nbsp;of which chose permanent regulation instead | 7 |
 | Checked, no action found | 59 |
 | Records needing confirmation | 12 |
-| Expiration dates estimated vs. printed in source | 27 vs. 33 |
+| Expiration dates estimated vs. printed in source | 26 vs. 34 |
 | Records changed by research after 2026-08-29 | 51 |
 <!-- stats:end -->
 
@@ -31,7 +32,8 @@ and click any shape for its details.
 
 | | Category |
 |---|---|
-| ![](https://img.shields.io/badge/%20-%20-B2182B?style=flat-square) | Moratorium or ban in effect |
+| ![](https://img.shields.io/badge/%20-%20-B2182B?style=flat-square) | Moratorium in effect |
+| ![](https://img.shields.io/badge/%20-%20-08306B?style=flat-square) | Permanent ban in effect |
 | ![](https://img.shields.io/badge/%20-%20-8073AC?style=flat-square) | Under consideration: proposed, scheduled for a vote, or requested by residents |
 | ![](https://img.shields.io/badge/%20-%20-758CA3?style=flat-square) | Ended, declined, or replaced by permanent regulation |
 | ![](https://img.shields.io/badge/%20-%20-FFFFFF?style=flat-square) | Checked, no action found |
@@ -59,8 +61,8 @@ popups. Use the interactive map or the picture above instead.
   later change is recorded with its source in [`data/research_updates.csv`](data/research_updates.csv).
   Moratoria are adopted, extended and allowed to lapse within weeks, so check the source
   before relying on any single record.
-- **One of the 61 still needs confirmation.** Whitakers has no known adoption date. Quote 61
-  with that qualifier, or leave it out and quote 60. Mount Airy is not counted: news says its
+- **One of the 60 still needs confirmation.** Whitakers has no known adoption date. Quote 60
+  with that qualifier, or leave it out and quote 59. Mount Airy is not counted: news says its
   moratorium was lifted on November 5, and the minutes are not posted.
 - **The total may be low.** Votes reported in the news but not found in a government
   record are not counted, such as Beaufort County's. The December log lists them.
@@ -68,17 +70,18 @@ popups. Use the interactive map or the picture above instead.
   or proposed, although news reports say both were voted down, and Beaufort County shows as
   pending although news reports say it was adopted. All three are outlined in black, and their
   popups say what was reported and when.
-- **Replaced is not the same as open.** Gates County's moratorium was replaced by a permanent
-  prohibition, so it is shown as replaced and is not in the 61. Clay County's permanent ban is
-  in the 61, because it is a ban in effect and not a replaced moratorium.
+- **A permanent ban is not a moratorium.** Two are in effect, in unincorporated Clay and Gates
+  counties. They have their own color and are not in the 60. Clay County's was a prohibition from
+  the start, on January 8, 2026. Gates County had a moratorium from December 17, 2025, which a ban
+  replaced on October 21, 2026.
 - **Many expiration dates are estimates.** Where a board said "twelve months", the
   calendar date is arithmetic, and the map labels those dates *(estimated)*. Even a
   printed date can move: some moratoria end as soon as the new rules are finished, and
   boards can vote to extend them.
-- **44 counties counts land covered.** The Qualla Boundary spans five counties. Counting
-  it as one jurisdiction gives 43.
-- **The map shows decisions, not data centers.** A red county has paused or banned new
-  ones. It says nothing about whether any data center exists or is planned there.
+- **43 counties counts land covered by a moratorium.** The Qualla Boundary spans five counties.
+  Counting it as one jurisdiction gives 42.
+- **The map shows decisions, not data centers.** A red county has paused new
+  ones and a dark blue one has banned them. It says nothing about whether any data center exists or is planned there.
 
 ## What's here
 
@@ -143,7 +146,7 @@ says so and is outlined in black.
 The December 2026 update was a partial refresh. It required a government record for every new
 or changed status. It found ten more moratoria in effect (three of them, and Lincolnton's,
 adopted before September 24 and missed or recorded as deferred) and two extensions, recorded two
-moratoria as replaced by permanent rules, and corrected dates for several more. Votes known only
+moratoria as replaced (Brevard's by a permanent rule, Gates County's by a permanent ban), and corrected dates for several more. Votes known only
 from news stay pending and outlined in black.
 
 ### What the December refresh did not cover
@@ -162,8 +165,7 @@ from news stay pending and outlined in black.
 8. Dunn (its minutes were opened; no search was run)
 9. Wake County
 
-**Records not re-checked:** Alamance County, Apex, Asheville, Bailey, Boiling Spring Lakes, Clay
-County, Clyde, the Eastern Band of Cherokee Indians, Edgecombe County, Farmville, Franklin, Harnett
+**Records not re-checked:** Alamance County, Apex, Asheville, Bailey, Boiling Spring Lakes, Clyde, the Eastern Band of Cherokee Indians, Edgecombe County, Farmville, Franklin, Harnett
 County, Macon County, Nashville, Newport, Randolph County, Sanford, Spring Hope, Surry County, Swain County,
 Waxhaw, Wilson and Woodfin. Cary was tried, but its ordinance would not open. Black
 Mountain, Lee County, Salisbury and Weaverville were checked only for the date of their permanent rule.

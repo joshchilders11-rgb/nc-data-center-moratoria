@@ -67,7 +67,7 @@ def main() -> None:
 
     categories = [
         Patch(label=cat, **patch_style(layer.style("county", cat, False)))
-        for cat in (layer.IN_EFFECT, layer.CONSIDERING, layer.ENDED_CAT, layer.NO_ACTION)
+        for cat in (layer.IN_EFFECT, layer.BANNED, layer.CONSIDERING, layer.ENDED_CAT, layer.NO_ACTION)
     ]
     shapes = [
         Patch(label="County action: filled",
@@ -84,11 +84,12 @@ def main() -> None:
     ax.legend(handles=shapes, loc="lower left", bbox_to_anchor=(0.27, 0.0), **common)
 
     in_effect = summary["by_category"][layer.IN_EFFECT]
+    bans = summary["by_category"][layer.BANNED]
     pending = summary["in_effect_needing_confirmation"]
     fig.text(0.02, 0.925, "North Carolina data center moratoria", fontsize=21,
              fontweight="bold", color=INK, va="center")
     fig.text(0.02, 0.855,
-             f"{in_effect} moratoria or bans in effect, {pending} still needing confirmation.\n"
+             f"{in_effect} moratoria in effect ({pending} still needing confirmation) and {bans} permanent bans.\n"
              f"Partial update {as_of:%B} {as_of.day}, {as_of.year}; every county last searched "
              f"{searched:%B} {searched.day}.",
              fontsize=12, color=MUTED, va="center")

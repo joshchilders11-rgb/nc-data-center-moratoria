@@ -5,21 +5,22 @@
   "records": 146,
   "records_updated_after_base_research": 51,
   "by_category": {
-    "Moratorium or ban in effect": 61,
+    "Moratorium in effect": 60,
+    "Permanent ban in effect": 2,
     "Under consideration": 10,
-    "Ended, declined, or replaced": 16,
+    "Ended, declined, or replaced": 15,
     "No action found": 59
   },
   "in_effect_by_level": {
     "municipal": 35,
-    "county": 25,
+    "county": 24,
     "tribal": 1
   },
   "in_effect_needing_confirmation": 1,
   "needs_confirmation": 12,
-  "counties_containing_a_moratorium_in_effect": 44,
-  "expiration_dates_printed_in_source": 33,
-  "expiration_dates_estimated": 27,
+  "counties_containing_a_moratorium_in_effect": 43,
+  "expiration_dates_printed_in_source": 34,
+  "expiration_dates_estimated": 26,
   "chose_regulation_instead": 7,
   "adopted_in_august_2026": 17,
   "adopted_after_base_research": 13

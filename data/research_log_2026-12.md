@@ -52,9 +52,23 @@ confirmation and is not counted as in effect.
 | Jurisdiction | What changed | Source |
 |---|---|---|
 | **City of Brevard** (Transylvania) | Ordinance 2026-11 adopted March 16, 2026, printed end July 2. Replaced by Ordinance 2026-19, adopted and effective May 18, 2026. | [March 16 minutes](https://www.cityofbrevard.com/AgendaCenter/ViewFile/Minutes/_03162026-1793), [May 18 minutes](https://www.cityofbrevard.com/AgendaCenter/ViewFile/Minutes/_05182026-1821) |
-| **Gates County** (Gates) | Zoning amendment prohibiting data centers adopted and effective October 21, 2026. | [Minutes in the Nov 18 packet](https://gatescountync.gov/vertical/sites/%7BC4993D33-7F3A-4388-B179-2EC1739C7E2E%7D/uploads/11-18-26packet.pdf) |
+| **Gates County** (Gates) | Moratorium from December 17, 2025 (printed end December 17, 2026). A zoning amendment prohibiting data centers was adopted and effective October 21, 2026. Counted as a ban from that day. | [Moratorium ordinance](https://gatescounty.govoffice2.com/vertical/Sites/%7BC4993D33-7F3A-4388-B179-2EC1739C7E2E%7D/uploads/moratorium.adopted.12.17.2025.pdf), [Minutes in the Nov 18 packet](https://gatescountync.gov/vertical/sites/%7BC4993D33-7F3A-4388-B179-2EC1739C7E2E%7D/uploads/11-18-26packet.pdf) |
 
-Neither set of minutes mentions the moratorium. A permanent rule or prohibition is treated as replacing it.
+A permanent rule or prohibition is treated as replacing the moratorium. Neither source says in words that it ended. Brevard's May 18
+ordinance does not mention the moratorium; it says its provisions control where they conflict with existing ordinances. Gates County's
+October 21 minutes say the amendment "was being considered following the adoption of a temporary moratorium".
+
+**Correction:** an earlier version of this log said neither set of minutes mentions the moratorium. Gates County's does. The county's
+posted moratorium now carries printed dates, linked above; the copy shows no signatures.
+
+## Permanent bans (2)
+
+A ban is not a moratorium and is counted separately.
+
+| Jurisdiction | In effect from | Source |
+|---|---|---|
+| **Clay County** | January 8, 2026. A prohibition from the start on data centers of 2 megawatts or more, unincorporated county, adopted 5-0, no end date. Read from the signed ordinance, a scan. | [Ordinance No. 01.08.2026](https://www.clayconc.com/_files/ugd/fe4bcd_4267bb353c7f4b2c96f232e75ecd2db0.pdf) |
+| **Gates County** | October 21, 2026, replacing its moratorium. | [Minutes in the Nov 18 packet](https://gatescountync.gov/vertical/sites/%7BC4993D33-7F3A-4388-B179-2EC1739C7E2E%7D/uploads/11-18-26packet.pdf) |
 
 ## Chose permanent regulation: dates
 
@@ -78,7 +92,7 @@ No minutes say what happened. Shown as ended, unverified. The first three had a 
 | Jurisdiction | What changed | Source |
 |---|---|---|
 | **Vance County** (Vance) | Adopted 2026-09-14 to November 13, 2026; a one-month extension is reported but not confirmed. | [Government record](https://www.vancecounty.org/wp-content/uploads/2026/09/Masterfile-1-4.pdf) |
-| **Town of Mayodan** (Rockingham) | A 60-day moratorium adopted 2026-05-11; its outcome is not recorded. | [Government record](https://irp.cdn-website.com/815bdd17/files/uploaded/Minutes-Reg-5-11-2026.pdf) |
+| **Town of Mayodan** (Rockingham) | A 60-day moratorium adopted 2026-05-11; its outcome is not recorded. The ordinance, as printed unsigned in the [May packet](https://irp.cdn-website.com/815bdd17/files/uploaded/May+packet+2.pdf), ends early only by repeal. Rules passed June 8 and no repeal is recorded, so it is not counted as ended. | [Government record](https://irp.cdn-website.com/815bdd17/files/uploaded/Minutes-Reg-5-11-2026.pdf) |
 | **City of Dunn** (Harnett) | A 180-day moratorium ran to November 22, 2026; whether it was extended is unknown. | [Government record](http://www.cityofdunn.org/downloads/10-13-2026-work-session-signed.pdf) |
 | **City of Mount Airy** (Surry) | News says it was lifted November 5; the minutes are not posted. | [Government record](https://www.mountairy.org/AgendaCenter/ViewFile/Agenda/_11192026-831) |
 
@@ -148,7 +162,7 @@ The status is unchanged, and the record is outlined in black with a note. No gov
 
 At least these adopted records: Bailey, Clyde, Swain, Apex, Harnett, Spring Hope, Woodfin, Wilson, Boiling Spring Lakes,
 Asheville, Franklin, Farmville, Nashville, Waxhaw, Alamance, Newport, Surry, Edgecombe and the Eastern
-Band of Cherokee Indians, and the rows for Sanford, Macon, Randolph and Clay. Black Mountain, Weaverville, Lee and Salisbury were
+Band of Cherokee Indians, and the rows for Sanford, Macon and Randolph. Black Mountain, Weaverville, Lee and Salisbury were
 checked only for the date of their rule. Canton, McDowell, Statesville, Watauga, Wendell and Whiteville were checked only in part.
 
 ## Could not be opened

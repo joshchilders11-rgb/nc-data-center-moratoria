@@ -16,8 +16,9 @@ python3.12 -m venv .venv && .venv/bin/pip install -r analysis/requirements.txt
 and set `CENSUS_API_KEY`.
 
 **What counts as a moratorium here.** Records adopted by a government, with a source. That includes
-four whose outcome is unknown. Clay County's permanent ban is not a pause,
-so it is left out of the main results. Votes known only from news (Beaufort, Chowan, Pitt and Avery
+four whose outcome is unknown. **A permanent ban is not a pause.** Clay County's ordinance was a prohibition from
+the start (January 8, 2026), so it has no pause and is left out of the pause lengths and the paused area. Gates County is a pause
+until October 21, 2026 and a ban after that. Bans are counted separately. Votes known only from news (Beaufort, Chowan, Pitt and Avery
 counties, for example) are not counted, so the totals are low if those reports are right.
 
 ## A. Are counties with moratoria next to each other?
@@ -55,7 +56,8 @@ the same map.
 ![Maps by month](figures/b_paused_maps.png)
 
 On November 30, 2026, 59 dated moratoria covered about 11,700 square miles, **24% of the state's
-area**. On December 31, 2025 there was one.
+area**. On December 31, 2025 there was one. **Two permanent bans were also in effect** on November 30 (Clay and Gates counties),
+over 565 square miles, 1.1% of the state. They are drawn separately and are not in the 59 or the 24%.
 
 - A county's moratorium usually covers only land outside towns, so each county's area is its
   boundary minus every incorporated place in the Census file. Towns and the Qualla Boundary are
@@ -64,7 +66,7 @@ area**. On December 31, 2025 there was one.
   town's ETJ is counted as county land: paused if the county has a moratorium, not paused if only
   the town does, even where the town's ordinance covers its ETJ. The total can be off in both directions.
 - The Town of Whitakers is left out because no adoption date is known. The map published in this
-  repository counts 61 in effect; the difference is Whitakers and Clay County's permanent ban.
+  repository counts 60 moratoria in effect; the difference is Whitakers.
 
 ### How long do pauses last?
 
@@ -85,8 +87,14 @@ running, or lost track of). Nothing can be said about 24 months: the longest pau
 - 59 were still in effect on December 2. The other four are censored because no minutes say what happened. Dunn, Mayodan
   and Vance County are censored on the day their last known term ended. Mount Airy is censored on
   November 5, the date news says it was lifted; the minutes of that meeting are not posted.
-- Mayodan adopted permanent rules on June 8, 2026, during its pause, but the minutes do not say the pause
-  ended. It stays censored.
+- **Mayodan stays censored.** Its ordinance, as printed unsigned in the May 2026 packet, lasts 60 days unless repealed earlier or extended. It has
+  no clause ending it when rules are adopted. Permanent rules passed on June 8, during the pause, but the minutes record no
+  repeal and do not say it ended.
+- **Brevard and Gates are the weak points of that test.** Brevard's moratorium ordinance says it runs to July 2 "unless earlier
+  ended by act of City Council". The May 18 ordinance that replaced it does not mention the moratorium; it says only that its provisions
+  control where they conflict with existing ordinances. For Gates, the minutes mention the moratorium but do not say it ended. Both are counted as ended
+  because a permanent rule or prohibition replaced them. Without Brevard there would be one event, Gates, and the curve would stay
+  at 1.00 until day 308.
 - **The seven jurisdictions that chose permanent regulation** are recorded as never having paused first, so they
   have no pause to end and are not in this analysis. For Sanford, Macon and Randolph that rests on news. Their dates are in the [December log](../data/research_log_2026-12.md).
 - An extension continues the same pause. Seven pauses have been extended.
@@ -117,12 +125,13 @@ clustered by county.**
 
 | | Odds ratio | 95% interval | p |
 |---|---:|---|---:|
-| Share of neighbors with one, 0 to 1 | 12.7 | 1.6 to 98.6 | 0.02 |
-| the same, per 20 points | 1.66 | 1.10 to 2.50 | 0.02 |
+| Share of neighbors with one, per 20-point rise | 1.66 | 1.10 to 2.50 | 0.02 |
 | Month | 1.09 | 0.97 to 1.22 | 0.16 |
 | Log population | 1.03 | 0.75 to 1.43 | 0.84 |
 
-The positive association with neighbors is uncertain: the interval runs from a small increase to a very large one.
+A 20-point rise is one neighbor in five. The estimate is the same as the one first reported per 100 points (1.66 to the
+fifth power is about 12.7); only the unit changed. **The wide interval reflects 26 events.** It runs from a 10% increase in the
+monthly odds to two and a half times.
 Dropping population, or the records that need confirmation, gives about the same estimate
 ([`results/c_hazard.csv`](results/c_hazard.csv)). It sits awkwardly beside part A, where the county
 test was inconclusive. The two test different things, and neither is strong. The same shared

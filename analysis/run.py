@@ -17,7 +17,9 @@ RES = Path(__file__).resolve().parent / "results"
 def hazard_table(df, include_flagged, columns):
     pop = county_population()
     p = hazard.panel(df, pop, include_flagged)
-    f = hazard.fit(p, columns)
+    # The neighbour share runs 0 to 1. Dividing by 0.2 makes the odds ratio one per 20-point rise.
+    p["neighbour_share_per_20_points"] = p["neighbour_share"] / 0.2
+    f = hazard.fit(p, ["neighbour_share_per_20_points" if c == "neighbour_share" else c for c in columns])
     out = pd.DataFrame({"term": f.params.index, "odds_ratio": f.params.map(math.exp).values,
                         "ci_low": f.conf_int()[0].map(math.exp).values,
                         "ci_high": f.conf_int()[1].map(math.exp).values, "p": f.pvalues.values})
@@ -35,7 +37,7 @@ def main():
     m, shapes, s = clock.monthly(df)
     m.to_csv(RES / "b_paused_territory_by_month.csv", index=False)
     figures.paused_curve(m)
-    figures.paused_maps(m, shapes, s)
+    figures.paused_maps(m, shapes, s, records.bans(df))
     sp = s.reset_index()
     sp.to_csv(RES / "b_spells.csv", index=False)
     km = clock.kaplan_meier(sp)

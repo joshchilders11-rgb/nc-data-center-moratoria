@@ -63,6 +63,7 @@ NEVER, UNDETERMINED = "never", "undetermined"
 STATUS_MEANING = {
     "adopted": IN_FORCE_UNTIL_EXPIRY,
     "permanent_ban": IN_FORCE_INDEFINITE,
+    "replaced_by_ban": IN_FORCE_INDEFINITE,   # a moratorium that ended when a ban replaced it
     "expired_superseded": ENDED,
     "expired_unverified": UNDETERMINED,   # term ran out; renewal unknown
     "adopted_unverified": UNDETERMINED,
@@ -73,7 +74,8 @@ STATUS_MEANING = {
     "citizen_request": NEVER,
 }
 
-IN_EFFECT = "Moratorium or ban in effect"
+IN_EFFECT = "Moratorium in effect"
+BANNED = "Permanent ban in effect"
 CONSIDERING = "Under consideration"
 ENDED_CAT = "Ended, declined, or replaced"
 NO_ACTION = "No action found"
@@ -81,7 +83,8 @@ UNDER_CONSIDERATION = {"proposed", "pending_vote", "pending_second_reading",
                        "studying", "citizen_request", "deferred"}
 DECLINED_OR_ENDED = {"rejected", "regulated_no_moratorium", "expired_superseded",
                      "expired_unverified"}
-ASSERTS_ADOPTION = {"adopted", "permanent_ban", "adopted_unverified"}
+ASSERTS_ADOPTION = {"adopted", "adopted_unverified"}
+BANS = {"permanent_ban", "replaced_by_ban"}
 
 # Records whose ACTION could not be confirmed against a primary source. These are
 # outlined in black on the map. The list follows the corrections log's
@@ -105,7 +108,8 @@ EXPIRATION_UNCONFIRMED = {
                           "The end date is not: the term was changed on the floor.",
 }
 
-COLORS = {IN_EFFECT: "#B2182B", CONSIDERING: "#8073AC", ENDED_CAT: "#758CA3"}
+COLORS = {IN_EFFECT: "#B2182B", BANNED: "#08306B", CONSIDERING: "#8073AC", ENDED_CAT: "#758CA3"}
+COUNTY_OPACITY = {BANNED: 0.75}   # 0.45 for every other category
 LEVEL_LABEL = {"county": "County", "municipal": "Municipality", "tribal": "Tribal nation"}
 
 
@@ -153,6 +157,8 @@ def category(status: str, active) -> str:
         return CONSIDERING
     if status in DECLINED_OR_ENDED:
         return ENDED_CAT
+    if status in BANS:
+        return ENDED_CAT if active is False else BANNED
     if status in ASSERTS_ADOPTION:
         return ENDED_CAT if active is False else IN_EFFECT
     return CONSIDERING
@@ -264,7 +270,7 @@ def style(level: str, cat: str, flagged: bool) -> dict:
                 "stroke-width": 0.6, "stroke-opacity": 1}
     color = COLORS[cat]
     if level == "county":
-        s = {"fill": color, "fill-opacity": 0.45, "stroke": "#FFFFFF", "stroke-width": 1}
+        s = {"fill": color, "fill-opacity": COUNTY_OPACITY.get(cat, 0.45), "stroke": "#FFFFFF", "stroke-width": 1}
     else:
         s = {"fill": color, "fill-opacity": 0.15, "stroke": color, "stroke-width": 2.5}
     if flagged:
@@ -304,17 +310,19 @@ def main() -> None:
             if not pd.isna(r[col]):
                 props[key] = str(r[col])
         end = parse_date(r["expiration_date"])
-        if end:
+        if r["status"] == "replaced_by_ban":
+            # The table row holds the moratorium's own dates; the popup shows the ban's.
+            props["adopted"], props["duration"] = str(r["actual_end"]), "Permanent ban, replacing a moratorium"
+        if cat == BANNED:
+            props["expires"] = "Permanent ban, no end date"
+        elif end:
             estimated = str(r["expiration_is_inferred"]).upper() == "TRUE"
             props["expires"] = f"{end.isoformat()} (estimated)" if estimated else end.isoformat()
         elif cat == IN_EFFECT:
-            # Three different situations, which a single "no end date" phrase
-            # would blur: a ban meant to be permanent, a pause set to run
-            # indefinitely, and a record whose end date is simply unknown.
+            # Two different situations, which a single "no end date" phrase would
+            # blur: a pause set to run indefinitely, and an unknown end date.
             raw = "" if pd.isna(r["expiration_date"]) else str(r["expiration_date"]).lower()
-            if r["status"] == "permanent_ban":
-                props["expires"] = "Permanent ban, no end date"
-            elif "indefinite" in raw or str(r["duration_label"]).lower() == "indefinite":
+            if "indefinite" in raw or str(r["duration_label"]).lower() == "indefinite":
                 props["expires"] = "Indefinite, no end date set"
             else:
                 props["expires"] = "End date unknown"
@@ -369,7 +377,7 @@ def main() -> None:
         "base_research_as_of": BASE_RESEARCH_DATE.isoformat(),
         "records": len(df),
         "records_updated_after_base_research": int(df["update_kind"].notna().sum()),
-        "by_category": {c: int(counts.get(c, 0)) for c in (IN_EFFECT, CONSIDERING, ENDED_CAT, NO_ACTION)},
+        "by_category": {c: int(counts.get(c, 0)) for c in (IN_EFFECT, BANNED, CONSIDERING, ENDED_CAT, NO_ACTION)},
         "in_effect_by_level": {k: int(v) for k, v in effect["level"].value_counts().items()},
         # Counted as "needing confirmation" rather than "confirmed": a record that is
         # not flagged is sourced, but not necessarily to a primary government record.
@@ -410,10 +418,11 @@ def main() -> None:
                 start,
                 f"| Partial update {summary['status_as_of']}; last full search {summary['last_full_search']} | |",
                 "|---|---:|",
-                f"| **Moratoria or bans in effect** | **{by[IN_EFFECT]}** |",
+                f"| **Moratoria in effect** | **{by[IN_EFFECT]}** |",
                 f"| &nbsp;&nbsp;of which still need confirmation | {summary['in_effect_needing_confirmation']} |",
                 f"| &nbsp;&nbsp;county / municipal / tribal | {lv.get('county', 0)} / {lv.get('municipal', 0)} / {lv.get('tribal', 0)} |",
                 f"| Counties containing one | {summary['counties_containing_a_moratorium_in_effect']} of 100 |",
+                f"| **Permanent bans in effect** (not moratoria, counted separately) | **{by[BANNED]}** |",
                 f"| Adopted in August 2026 alone | {summary['adopted_in_august_2026']} |",
                 f"| Adopted after {summary['base_research_as_of']} | {summary['adopted_after_base_research']} |",
                 f"| Under consideration | {by[CONSIDERING]} |",
