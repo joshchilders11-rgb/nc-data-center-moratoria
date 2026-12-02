@@ -39,10 +39,12 @@ CACHE = ROOT / "build" / ".cache"
 # The research table is a snapshot as of BASE_RESEARCH_DATE. Each row of
 # research_updates.csv is a complete record from later research that replaces
 # the table's row for that jurisdiction, or adds one the table lacks. Status is
-# evaluated as of STATUS_AS_OF, the date of the latest statewide check, not the
-# day the build runs, so the published snapshot is internally consistent.
+# evaluated as of STATUS_AS_OF, the date of the latest update, not the day the
+# build runs, so the published snapshot is internally consistent. The latest
+# update was partial: LAST_FULL_SEARCH is when every county was last searched.
 BASE_RESEARCH_DATE = date(2026, 8, 29)
-STATUS_AS_OF = date(2026, 9, 24)
+STATUS_AS_OF = date(2026, 12, 2)
+LAST_FULL_SEARCH = date(2026, 9, 20)
 UPDATE_COLUMNS = ["update_kind", "researched_on", "change_summary",
                   "needs_confirmation", "expiration_note"]
 
@@ -363,6 +365,7 @@ def main() -> None:
     adopted = effect["adopted_date"].fillna("")
     summary = {
         "status_as_of": STATUS_AS_OF.isoformat(),
+        "last_full_search": LAST_FULL_SEARCH.isoformat(),
         "base_research_as_of": BASE_RESEARCH_DATE.isoformat(),
         "records": len(df),
         "records_updated_after_base_research": int(df["update_kind"].notna().sum()),
@@ -384,6 +387,7 @@ def main() -> None:
         "metadata": {
             "title": "North Carolina data center moratoria",
             "status_as_of": STATUS_AS_OF.isoformat(),
+            "last_full_search": LAST_FULL_SEARCH.isoformat(),
             "base_research_as_of": BASE_RESEARCH_DATE.isoformat(),
             "note": "Records what local governments have decided about new data centers; "
                     "it says nothing about where data centers exist or are planned. Estimated "
@@ -404,7 +408,7 @@ def main() -> None:
             lv = summary["in_effect_by_level"]
             block = "\n".join([
                 start,
-                f"| As of {summary['status_as_of']} | |",
+                f"| Partial update {summary['status_as_of']}; last full search {summary['last_full_search']} | |",
                 "|---|---:|",
                 f"| **Moratoria or bans in effect** | **{by[IN_EFFECT]}** |",
                 f"| &nbsp;&nbsp;of which still need confirmation | {summary['in_effect_needing_confirmation']} |",

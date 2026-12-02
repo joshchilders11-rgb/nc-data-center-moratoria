@@ -10,21 +10,21 @@ and click any shape for its details.
 [![Map of North Carolina data center moratoria by category](data/map.png)](https://joshchilders11-rgb.github.io/nc-data-center-moratoria/)
 
 <!-- stats:start -->
-| As of 2026-09-24 | |
+| Partial update 2026-12-02; last full search 2026-09-20 | |
 |---|---:|
-| **Moratoria or bans in effect** | **53** |
-| &nbsp;&nbsp;of which still need confirmation | 3 |
-| &nbsp;&nbsp;county / municipal / tribal | 22 / 30 / 1 |
-| Counties containing one | 40 of 100 |
-| Adopted in August 2026 alone | 15 |
-| Adopted after 2026-08-29 | 6 |
+| **Moratoria or bans in effect** | **61** |
+| &nbsp;&nbsp;of which still need confirmation | 1 |
+| &nbsp;&nbsp;county / municipal / tribal | 25 / 35 / 1 |
+| Counties containing one | 44 of 100 |
+| Adopted in August 2026 alone | 17 |
+| Adopted after 2026-08-29 | 13 |
 | Under consideration | 10 |
-| Ended, declined, or replaced | 11 |
+| Ended, declined, or replaced | 16 |
 | &nbsp;&nbsp;of which chose permanent regulation instead | 7 |
-| Checked, no action found | 65 |
-| Records needing confirmation | 4 |
-| Expiration dates estimated vs. printed in source | 37 vs. 14 |
-| Records changed by research after 2026-08-29 | 24 |
+| Checked, no action found | 59 |
+| Records needing confirmation | 12 |
+| Expiration dates estimated vs. printed in source | 27 vs. 33 |
+| Records changed by research after 2026-08-29 | 51 |
 <!-- stats:end -->
 
 ## Reading the map
@@ -49,24 +49,34 @@ popups. Use the interactive map or the picture above instead.
 
 ## Before you quote a number
 
-- **The numbers have a date.** The research table is a snapshot as of August 29, 2026.
-  Every county was then re-checked for news through September 24, 2026, and each change
-  is recorded with its source in [`data/research_updates.csv`](data/research_updates.csv).
+- **The December refresh is partial.** The last full search, of every county, was on
+  **September 20, 2026**, with a second look at uncertain entries on September 24. The
+  December 2 pass re-checked the records due to change and looked for new ones, using
+  government records. Nine planned searches were not run and more than 20 records were not
+  re-checked; both lists are under [What the December refresh did not cover](#what-the-december-refresh-did-not-cover).
+  Do not describe these numbers as complete through December 2.
+- **The table has a date too.** The research table is a snapshot as of August 29, 2026. Each
+  later change is recorded with its source in [`data/research_updates.csv`](data/research_updates.csv).
   Moratoria are adopted, extended and allowed to lapse within weeks, so check the source
   before relying on any single record.
-- **Three of the 53 still need confirmation.** Each is a recent vote whose minutes are
-  not posted yet. Quote 53 with that qualifier, or leave the three outlined records out
-  and quote 50.
-- **Two records carry a caveat.** Perquimans County held its advertised hearing on
-  September 8 and has published nothing since, so it is shown as pending. Charlotte has
-  proposed a nine-month extension that has not reached the council's agenda, so its
-  pause still ends November 5 unless a later vote moves it.
-- **Most expiration dates are estimates.** Where a board said "twelve months", the
+- **One of the 61 still needs confirmation.** Whitakers has no known adoption date. Quote 61
+  with that qualifier, or leave it out and quote 60. Mount Airy is not counted: news says its
+  moratorium was lifted on November 5, and the minutes are not posted.
+- **The total may be low.** Votes reported in the news but not found in a government
+  record are not counted, such as Beaufort County's. The December log lists them.
+- **Some records are known only from news.** Halifax and Forsyth counties still show as pending
+  or proposed, although news reports say both were voted down, and Beaufort County shows as
+  pending although news reports say it was adopted. All three are outlined in black, and their
+  popups say what was reported and when.
+- **Replaced is not the same as open.** Gates County's moratorium was replaced by a permanent
+  prohibition, so it is shown as replaced and is not in the 61. Clay County's permanent ban is
+  in the 61, because it is a ban in effect and not a replaced moratorium.
+- **Many expiration dates are estimates.** Where a board said "twelve months", the
   calendar date is arithmetic, and the map labels those dates *(estimated)*. Even a
   printed date can move: some moratoria end as soon as the new rules are finished, and
   boards can vote to extend them.
-- **40 counties counts land covered.** The Qualla Boundary spans five counties. Counting
-  it as one jurisdiction gives 39.
+- **44 counties counts land covered.** The Qualla Boundary spans five counties. Counting
+  it as one jurisdiction gives 43.
 - **The map shows decisions, not data centers.** A red county has paused or banned new
   ones. It says nothing about whether any data center exists or is planned there.
 
@@ -76,6 +86,7 @@ popups. Use the interactive map or the picture above instead.
 |---|---|
 | [`data/nc_data_center_moratoriums.csv`](data/nc_data_center_moratoriums.csv) | The research table: one row per jurisdiction, with dates, terms, rationale, confidence, and a source for each action, as of August 29, 2026. **The source of truth.** |
 | [`data/research_updates.csv`](data/research_updates.csv) | Later research. Each row is a complete record that replaces the table's row for that jurisdiction, or adds one, and says what changed and when. |
+| [`data/research_log_2026-12.md`](data/research_log_2026-12.md) | What the December update found, what it could not confirm, and what it did not check. |
 | [`data/research_log_2026-09.md`](data/research_log_2026-09.md) | What the September re-check found, record by record, with sources. |
 | [`data/nc_datacenter_moratoria.geojson`](data/nc_datacenter_moratoria.geojson) | The map layer, built from the two tables (WGS 84). |
 | [`data/summary.json`](data/summary.json) | The counts above, recomputed on every build. |
@@ -83,6 +94,13 @@ popups. Use the interactive map or the picture above instead.
 | [`index.html`](index.html) | The interactive map, served by GitHub Pages. |
 | [`build/build_layer.py`](build/build_layer.py) | Joins the tables to Census boundaries and writes the layer. |
 | [`build/render_map.py`](build/render_map.py) | Draws the picture from the layer. |
+| [`analysis/`](analysis/) | Three analyses: clustering, how long pauses last, and an exploratory model of adoption. |
+
+Both CSVs also have `scheduled_end`, `actual_end`, `end_type` (expired, repealed, replaced
+by permanent rule, or extended), `actual_end_basis` (whether the end is the date a permanent
+rule was adopted or took effect), `extension_count`, `early_end_provision` (y or n) and
+`early_end_text`. A blank means the source is silent. `actual_end` is filled for Brevard and
+Gates County, the two moratoria whose permanent replacement was found in minutes.
 
 ## Rebuilding
 
@@ -121,6 +139,36 @@ which the arithmetic would otherwise have shown as expired. A second pass went a
 government records for every uncertain entry and confirmed most of them. Where the
 evidence is still a single newsletter or a passing mention in a news story, the record
 says so and is outlined in black.
+
+The December 2026 update was a partial refresh. It required a government record for every new
+or changed status. It found ten more moratoria in effect (three of them, and Lincolnton's,
+adopted before September 24 and missed or recorded as deferred) and two extensions, recorded two
+moratoria as replaced by permanent rules, and corrected dates for several more. Votes known only
+from news stay pending and outlined in black.
+
+### What the December refresh did not cover
+
+**Last full search:** September 20, 2026.
+
+**Nine searches not run:**
+
+1. Wilkes to Cabarrus towns
+2. Brunswick to Craven
+3. Robeson to Lee
+4. Wilson to Halifax
+5. Bertie to Beaufort
+6. Brevard (its minutes were opened afterward, but no search was run)
+7. Camden (its minutes were opened; no search was run)
+8. Dunn (its minutes were opened; no search was run)
+9. Wake County
+
+**Records not re-checked:** Alamance County, Apex, Asheville, Bailey, Boiling Spring Lakes, Clay
+County, Clyde, the Eastern Band of Cherokee Indians, Edgecombe County, Farmville, Franklin, Harnett
+County, Macon County, Nashville, Newport, Randolph County, Sanford, Spring Hope, Surry County, Swain County,
+Waxhaw, Wilson and Woodfin. Cary was tried, but its ordinance would not open. Black
+Mountain, Lee County, Salisbury and Weaverville were checked only for the date of their permanent rule.
+Canton, McDowell County, Statesville, Watauga County, Wendell and Whiteville were checked only in part.
+Jurisdictions listed as "no action found" were not searched one by one.
 
 ## Sources
 

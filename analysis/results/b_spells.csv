@@ -1,0 +1,66 @@
+jurisdiction,level,county,start,end,days,observed,outcome_unknown,end_type,scheduled_end,scheduled_days,extension_count
+Gates County,county,Gates,2025-12-17,2026-10-21,308,True,False,replaced by permanent rule,2026-12-17,365.0,0
+Chatham County,county,Chatham,2026-02-11,2026-12-02,294,False,False,,2027-02-11,365.0,0
+Town of Canton,municipal,Haywood,2026-02-11,2026-12-02,294,False,False,,2027-02-11,365.0,0
+City of Kings Mountain,municipal,Cleveland,2026-02-24,2026-12-02,281,False,False,,2027-08-24,,1
+City of Brevard,municipal,Transylvania,2026-03-16,2026-05-18,63,True,False,replaced by permanent rule,2026-07-02,108.0,0
+Town of Boone,municipal,Watauga,2026-03-23,2026-12-02,254,False,False,,2027-03-23,365.0,0
+Town of Wendell,municipal,Wake,2026-04-13,2026-12-02,233,False,False,,2026-12-31,262.0,0
+Town of Clyde,municipal,Haywood,2026-04-16,2026-12-02,230,False,False,,2027-04-16,365.0,0
+Orange County,county,Orange,2026-04-21,2026-12-02,225,False,False,,2027-04-21,365.0,0
+Swain County,county,Swain,2026-04-21,2026-12-02,225,False,False,,2027-04-21,365.0,0
+Watauga County,county,Watauga,2026-04-21,2026-12-02,225,False,False,,2027-04-21,365.0,0
+Town of Apex,municipal,Wake,2026-04-28,2026-12-02,218,False,False,,2027-04-27,365.0,0
+City of Durham,municipal,Durham,2026-05-04,2026-12-02,212,False,False,,2027-05-03,365.0,1
+Harnett County,county,Harnett,2026-05-04,2026-12-02,212,False,False,,2027-05-04,365.0,0
+Northampton County,county,Northampton,2026-05-04,2026-12-02,212,False,False,,2029-01-04,974.0,0
+Rowan County,county,Rowan,2026-05-04,2026-12-02,212,False,False,,2027-05-04,365.0,0
+Town of Spring Hope,municipal,Nash,2026-05-04,2026-12-02,212,False,False,,2027-05-04,365.0,0
+Eastern Band of Cherokee Indians,tribal,Multiple (Qualla Boundary),2026-05-07,2026-12-02,209,False,False,,,,0
+Town of Mayodan,municipal,Rockingham,2026-05-11,2026-07-10,60,False,True,,2026-07-10,60.0,0
+Pasquotank County,county,Pasquotank,2026-05-18,2026-12-02,198,False,False,,2027-05-17,365.0,0
+Town of Bailey,municipal,Nash,2026-05-18,2026-12-02,198,False,False,,2027-03-18,304.0,0
+Town of Woodfin,municipal,Buncombe,2026-05-19,2026-12-02,197,False,False,,2027-05-19,365.0,0
+City of Wilson,municipal,Wilson,2026-05-21,2026-12-02,195,False,False,,2027-05-21,365.0,0
+City of Dunn,municipal,Harnett,2026-05-26,2026-11-22,180,False,True,,2026-11-22,180.0,0
+Town of Hillsborough,municipal,Orange,2026-05-28,2026-12-02,188,False,False,,2027-05-27,365.0,1
+Town of Boiling Spring Lakes,municipal,Brunswick,2026-06-02,2026-12-02,183,False,False,,2027-06-02,365.0,0
+City of Charlotte,municipal,Mecklenburg,2026-06-08,2026-12-02,177,False,False,,2027-10-18,497.0,1
+Cumberland County,county,Cumberland,2026-06-15,2026-12-02,170,False,False,,2026-12-15,182.0,0
+Town of Holly Springs,municipal,Wake,2026-06-17,2026-12-02,168,False,False,,2027-06-16,365.0,0
+City of Asheville,municipal,Buncombe,2026-06-23,2026-12-02,162,False,False,,2027-06-23,365.0,0
+Town of Butner,municipal,Granville,2026-07-02,2026-12-02,153,False,False,,2028-01-08,555.0,1
+Davie County,county,Davie,2026-07-06,2026-12-02,149,False,False,,2027-07-05,365.0,0
+Town of Franklin,municipal,Macon,2026-07-06,2026-12-02,149,False,False,,2027-07-06,365.0,0
+City of Mount Airy,municipal,Surry,2026-07-16,2026-11-05,112,False,True,,2026-12-13,150.0,1
+Surry County,county,Surry,2026-07-21,2026-12-02,134,False,False,,2028-07-21,730.0,1
+Camden County,county,Camden,2026-08-03,2026-12-02,121,False,False,,2027-01-03,153.0,0
+Edgecombe County,county,Edgecombe,2026-08-03,2026-12-02,121,False,False,,2028-08-03,730.0,0
+Town of Farmville,municipal,Pitt,2026-08-04,2026-12-02,120,False,False,,2027-08-04,365.0,0
+Town of Nashville,municipal,Nash,2026-08-04,2026-12-02,120,False,False,,2027-08-04,365.0,0
+Town of Waxhaw,municipal,Union,2026-08-11,2026-12-02,113,False,False,,2027-08-11,365.0,0
+Alamance County,county,Alamance,2026-08-17,2026-12-02,107,False,False,,2027-08-17,365.0,0
+Yadkin County,county,Yadkin,2026-08-17,2026-12-02,107,False,False,,2028-08-17,730.0,0
+City of Greensboro,municipal,Guilford,2026-08-18,2026-12-02,106,False,False,,2027-02-14,180.0,0
+Jackson County,county,Jackson,2026-08-18,2026-12-02,106,False,False,,2027-08-18,365.0,0
+Warren County,county,Warren,2026-08-19,2026-12-02,105,False,False,,2027-08-19,365.0,0
+Town of Highlands,municipal,Macon,2026-08-20,2026-12-02,104,False,False,,2027-08-20,365.0,0
+Town of Hildebran,municipal,Burke,2026-08-24,2026-12-02,100,False,False,,2027-08-24,365.0,0
+City of Whiteville,municipal,Columbus,2026-08-25,2026-12-02,99,False,False,,2027-08-25,365.0,0
+Durham County,county,Durham,2026-08-25,2026-12-02,99,False,False,,2027-05-18,273.0,0
+Town of Kernersville,municipal,Forsyth,2026-08-26,2026-12-02,98,False,False,,2027-02-26,184.0,0
+Town of Cary,municipal,Wake,2026-08-27,2026-12-02,97,False,False,,2028-02-26,548.0,0
+McDowell County,county,McDowell,2026-08-31,2026-12-02,93,False,False,,2027-02-28,181.0,0
+City of Hendersonville,municipal,Henderson,2026-09-03,2026-12-02,90,False,False,,2027-09-02,365.0,0
+City of Lincolnton,municipal,Lincoln,2026-09-03,2026-12-02,90,False,False,,2027-01-01,120.0,0
+Nash County,county,Nash,2026-09-08,2026-12-02,85,False,False,,2027-06-30,,0
+City of Southport,municipal,Brunswick,2026-09-10,2026-12-02,83,False,False,,2027-12-09,456.0,0
+Town of Newport,municipal,Carteret,2026-09-10,2026-12-02,83,False,False,,2027-09-10,365.0,0
+City of Statesville,municipal,Iredell,2026-09-14,2026-12-02,79,False,False,,2027-03-13,180.0,0
+Vance County,county,Vance,2026-09-14,2026-11-13,60,False,True,,2026-11-13,60.0,0
+Columbus County,county,Columbus,2026-10-05,2026-12-02,58,False,False,,2027-02-02,120.0,0
+Perquimans County,county,Perquimans,2026-10-05,2026-12-02,58,False,False,,2027-04-05,182.0,0
+City of Raleigh,municipal,Wake,2026-10-06,2026-12-02,57,False,False,,2027-04-06,182.0,0
+Montgomery County,county,Montgomery,2026-10-20,2026-12-02,43,False,False,,2027-10-20,365.0,0
+Town of Mooresville,municipal,Iredell,2026-11-02,2026-12-02,30,False,False,,2027-11-02,365.0,0
+Guilford County,county,Guilford,2026-11-05,2026-12-02,27,False,False,,,,0

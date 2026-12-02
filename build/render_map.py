@@ -50,6 +50,7 @@ def main() -> None:
     features = gpd.read_file(GEOJSON).to_crs("EPSG:32119")
     summary = json.loads(SUMMARY.read_text(encoding="utf-8"))
     as_of = date.fromisoformat(summary["status_as_of"])
+    searched = date.fromisoformat(summary["last_full_search"])
 
     fig = plt.figure(figsize=(12, 6.28), dpi=DPI, facecolor="white")
     ax = fig.add_axes((0.015, 0.075, 0.97, 0.745))
@@ -86,9 +87,10 @@ def main() -> None:
     pending = summary["in_effect_needing_confirmation"]
     fig.text(0.02, 0.925, "North Carolina data center moratoria", fontsize=21,
              fontweight="bold", color=INK, va="center")
-    fig.text(0.02, 0.862,
-             f"Local government actions as of {as_of:%B} {as_of.day}, {as_of.year}. "
-             f"{in_effect} moratoria or bans in effect, {pending} of them still needing confirmation.",
+    fig.text(0.02, 0.855,
+             f"{in_effect} moratoria or bans in effect, {pending} still needing confirmation.\n"
+             f"Partial update {as_of:%B} {as_of.day}, {as_of.year}; every county last searched "
+             f"{searched:%B} {searched.day}.",
              fontsize=12, color=MUTED, va="center")
     fig.text(0.02, 0.05,
              "Shows what local governments have decided about new data centers, not where data "

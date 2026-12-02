@@ -1,0 +1,10 @@
+outcome,variant,weights,n,yes,pairs,islands,yes_yes,expected,p
+county government,main,queen,100,26,245,0,21.0,16.043504350435043,0.1038
+county government,rook contiguity,rook,100,26,233,0,20.0,15.26002600260026,0.1065
+any jurisdiction in the county,main,queen,100,47,245,0,67.0,53.434243424342434,0.0123
+any jurisdiction in the county,rook contiguity,rook,100,47,233,0,62.0,50.817381738173815,0.0241
+county government,leave out records needing confirmation,queen,100,25,245,0,20.0,14.798179817981799,0.0886
+any jurisdiction in the county,leave out records needing confirmation,queen,100,45,245,0,62.0,48.9037903790379,0.0138
+county government,count Clay County's permanent ban,queen,100,27,245,0,21.0,17.325232523252325,0.1812
+any jurisdiction in the county,count Clay County's permanent ban,queen,100,48,245,0,69.0,55.759675967596756,0.0142
+any jurisdiction in the county,leave out the Qualla Boundary,queen,100,45,245,0,63.0,48.903390339033905,0.0083

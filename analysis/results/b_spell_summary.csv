@@ -1,0 +1,11 @@
+spells,65
+events,2
+censored,63
+censored_unknown_outcome,4
+longest_days,308
+longest_reaches_24_months,False
+with_scheduled_days,61
+scheduled_days_median,365.0
+median_days_so_far,121.0
+scheduled_over_24_months,1
+ended_days,Gates County 308; City of Brevard 63

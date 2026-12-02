@@ -199,11 +199,13 @@
   fetch("data/summary.json")
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (s) {
-      var d = new Date(s.status_as_of + "T12:00:00");
-      var when = d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+      var fmt = function (iso) {
+        return new Date(iso + "T12:00:00").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" });
+      };
       document.getElementById("headline").textContent =
-        "As of " + when + ": " + s.by_category["Moratorium or ban in effect"] +
-        " moratoria or bans in effect, " + s.in_effect_needing_confirmation + " of them still needing confirmation.";
+        s.by_category["Moratorium or ban in effect"] +
+        " moratoria or bans in effect, " + s.in_effect_needing_confirmation + " of them still needing confirmation. Partial update " + fmt(s.status_as_of) +
+        "; every county last searched " + fmt(s.last_full_search) + ".";
     })
     .catch(function () { document.getElementById("headline").textContent = ""; });
 })();
